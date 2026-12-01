@@ -8,7 +8,7 @@ A full-stack, enterprise-grade dynamic website and CMS platform built with **Nex
 
 ### 1. Database & Live Neon PostgreSQL Integration
 - Connected to **Neon PostgreSQL** via connection pooling:
-  - Database URL: `postgresql://neondb_owner:npg_d2SVKOycfw8W@ep-patient-sky-bi8ycat6-pooler.c-5.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require`
+  - Configured via the `DATABASE_URL` environment variable (see `.env.example`).
 - Complete Schema Models:
   - `SiteSettings`: Company name, logo, contact info, social links, header/footer navigation, SEO defaults.
   - `Page`: Dynamic routing, title, SEO tags, publish status.
