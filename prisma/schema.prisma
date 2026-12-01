@@ -1,0 +1,287 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum InquiryStatus {
+  PENDING
+  CONTACTED
+  RESOLVED
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id            String       @id @default(uuid())
+  email         String       @unique
+  name          String
+  passwordHash  String
+  role          Role         @default(ADMIN)
+  avatar        String?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  activityLogs  ActivityLog[]
+
+  @@index([email])
+}
+
+model SiteSettings {
+  id               String   @id @default("default")
+  companyName      String   @default("Apex Innovations")
+  tagline          String?  @default("Building Tomorrow's Digital Experience")
+  logoUrl          String?
+  faviconUrl       String?
+  email            String   @default("contact@apextech.com")
+  phone            String   @default("+1 (555) 234-5678")
+  address          String   @default("100 Innovation Way, Suite 400, Silicon Valley, CA")
+  socialLinks      Json?    // { twitter, linkedin, github, facebook, instagram, youtube }
+  headerNavigation Json?    // Array of { label, href, openNewTab, order }
+  footerNavigation Json?    // Sections of links: { columns: [{ title, links: [{ label, href }] }] }
+  copyrightText    String   @default("© 2026 Apex Innovations Inc. All rights reserved.")
+  metaTitle        String   @default("Apex Innovations | Next-Gen Digital Solutions")
+  metaDescription  String   @default("Leading digital solutions, cloud infrastructure, and modern engineering services.")
+  maintenanceMode  Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Page {
+  id              String        @id @default(uuid())
+  title           String
+  slug            String        @unique
+  description     String?
+  isPublished     Boolean       @default(true)
+  isSystem        Boolean       @default(false) // e.g. home, about, services, contact
+  sections        PageSection[]
+  metaTitle       String?
+  metaDescription String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([slug])
+}
+
+model PageSection {
+  id          String   @id @default(uuid())
+  pageId      String
+  page        Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type        String   // HERO, ABOUT, SERVICES, FEATURES, STATS, PORTFOLIO, TESTIMONIALS, TEAM, PRICING, FAQ, CTA, CONTACT, CUSTOM
+  name        String   // Friendly display name in admin
+  order       Int      @default(0)
+  isVisible   Boolean  @default(true)
+  config      Json     // Flexible JSON payload (headings, text, buttons, images, background, custom styling)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([pageId, order])
+}
+
+model ServiceCategory {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  services    Service[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+}
+
+model Service {
+  id          String           @id @default(uuid())
+  title       String
+  slug        String           @unique
+  excerpt     String?
+  description String           // Full description or rich text
+  icon        String?          // Lucide icon name
+  imageUrl    String?
+  features    Json?            // Array of feature points strings
+  order       Int              @default(0)
+  isPublished Boolean          @default(true)
+  isFeatured  Boolean          @default(false)
+  categoryId  String?
+  category    ServiceCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([slug])
+  @@index([isPublished])
+}
+
+model ProjectCategory {
+  id          String    @id @default(uuid())
+  name        String    @unique
+  slug        String    @unique
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([slug])
+}
+
+model Project {
+  id           String           @id @default(uuid())
+  title        String
+  slug         String           @unique
+  client       String?
+  excerpt      String?
+  description  String
+  thumbnailUrl String?
+  gallery      Json?            // Array of image URLs
+  projectUrl   String?
+  githubUrl    String?
+  technologies Json?            // Array of technology names
+  order        Int              @default(0)
+  isFeatured   Boolean          @default(false)
+  isPublished  Boolean          @default(true)
+  categoryId   String?
+  category     ProjectCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  @@index([slug])
+  @@index([isPublished])
+}
+
+model BlogCategory {
+  id        String     @id @default(uuid())
+  name      String     @unique
+  slug      String     @unique
+  posts     BlogPost[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@index([slug])
+}
+
+model BlogTag {
+  id        String             @id @default(uuid())
+  name      String             @unique
+  slug      String             @unique
+  posts     BlogPostTagLink[]
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+
+  @@index([slug])
+}
+
+model BlogPost {
+  id           String            @id @default(uuid())
+  title        String
+  slug         String            @unique
+  excerpt      String?
+  content      String
+  coverImage   String?
+  authorName   String            @default("Editorial Team")
+  authorAvatar String?
+  status       PostStatus        @default(PUBLISHED)
+  publishedAt  DateTime          @default(now())
+  readTime     String?           @default("5 min read")
+  metaTitle    String?
+  metaDescription String?
+  categoryId   String?
+  category     BlogCategory?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  tags         BlogPostTagLink[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([slug])
+  @@index([status])
+}
+
+model BlogPostTagLink {
+  postId    String
+  tagId     String
+  post      BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+  tag       BlogTag  @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([postId, tagId])
+}
+
+model TeamMember {
+  id        String   @id @default(uuid())
+  name      String
+  role      String
+  bio       String?
+  avatarUrl String?
+  linkedin  String?
+  twitter   String?
+  email     String?
+  order     Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Testimonial {
+  id          String   @id @default(uuid())
+  clientName  String
+  company     String?
+  role        String?
+  content     String
+  rating      Int      @default(5)
+  avatarUrl   String?
+  isFeatured  Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model ContactInquiry {
+  id        String        @id @default(uuid())
+  name      String
+  email     String
+  phone     String?
+  subject   String?
+  message   String
+  status    InquiryStatus @default(PENDING)
+  notes     String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  title     String
+  url       String
+  publicId  String?
+  format    String?
+  bytes     Int?
+  width     Int?
+  height    Int?
+  folder    String?  @default("uploads")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+model ActivityLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String   // CREATE, UPDATE, DELETE, LOGIN
+  entity    String   // PAGE, SERVICE, PROJECT, BLOG, SETTINGS
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
