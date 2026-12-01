@@ -1,0 +1,2702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="shortcut icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaharwar Global – Standards, Certification & Technical Inspection</title>
+<meta name="description" content="Independent standards, accredited ISO management system certification, industrial inspection, and executive auditor qualifications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================
+   GAHARWAR GLOBAL MASTER DESIGN SYSTEM (LIGHT & DARK THEMES)
+   ========================================================= */
+:root {
+  --bg: #061421;
+  --bg-sec: #0b1d2d;
+  --bg-card: #0f263b;
+  --bg-hover: #132f48;
+  --tx: #ffffff;
+  --tx-muted: #94a3b8;
+  --tx-soft: #cbd5e1;
+  --cyan: #38bdf8;
+  --teal: #2dd4bf;
+  --green: #10b981;
+  --green-glow: rgba(16, 185, 129, 0.25);
+  --blue: #0284c7;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.3);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  
+  /* Navbar & Topbar Theme Tokens (Dark Mode) */
+  --header-bg: rgba(6, 20, 33, 0.95);
+  --header-scrolled-bg: rgba(4, 15, 25, 0.98);
+  --topbar-bg: #040e17;
+  --topbar-tx: #94a3b8;
+  --topbar-border: rgba(255, 255, 255, 0.08);
+  --btn-icon-bg: rgba(255, 255, 255, 0.06);
+  --btn-icon-border: rgba(255, 255, 255, 0.14);
+  --btn-icon-tx: #f8fafc;
+  --hero-bg: #05121e;
+  --hero-card-bg: rgba(15, 38, 59, 0.82);
+  --hero-grid-line: rgba(255, 255, 255, 0.035);
+  --input-bg: #0b1d2d;
+  --input-border: rgba(255, 255, 255, 0.12);
+  --footer-bg: #040e17;
+  --footer-tx: #94a3b8;
+  --footer-border: rgba(255, 255, 255, 0.08);
+  
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f8fafc;
+  --bg-sec: #f1f5f9;
+  --bg-card: #ffffff;
+  --bg-hover: #e2e8f0;
+  --tx: #0f172a;
+  --tx-muted: #64748b;
+  --tx-soft: #334155;
+  --cyan: #0284c7;
+  --teal: #0d9488;
+  --green: #059669;
+  --green-glow: rgba(5, 150, 105, 0.2);
+  --blue: #0369a1;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-light: rgba(15, 23, 42, 0.16);
+  --border-accent: rgba(2, 132, 199, 0.35);
+  --shadow-subtle: 0 4px 20px rgba(15, 23, 42, 0.06);
+  --shadow-elevated: 0 16px 40px rgba(15, 23, 42, 0.1);
+  
+  /* Navbar & Topbar Theme Tokens (Light Mode - Crisp White) */
+  --header-bg: rgba(255, 255, 255, 0.96);
+  --header-scrolled-bg: rgba(255, 255, 255, 0.98);
+  --topbar-bg: #f1f5f9;
+  --topbar-tx: #475569;
+  --topbar-border: rgba(15, 23, 42, 0.09);
+  --btn-icon-bg: #ffffff;
+  --btn-icon-border: rgba(15, 23, 42, 0.15);
+  --btn-icon-tx: #0f172a;
+  --hero-bg: #ffffff;
+  --hero-card-bg: rgba(255, 255, 255, 0.95);
+  --hero-grid-line: rgba(15, 23, 42, 0.045);
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --footer-bg: #091522;
+  --footer-tx: #cbd5e1;
+  --footer-border: rgba(255, 255, 255, 0.1);
+  
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: inherit; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  background-color: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+a { color: inherit; text-decoration: none; transition: all 0.2s ease; }
+img { max-width: 100%; height: auto; display: block; }
+
+.w {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Button System */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn.btn-primary {
+  background: var(--green);
+  color: #ffffff;
+  box-shadow: 0 4px 18px var(--green-glow);
+}
+.btn.btn-primary:hover {
+  background: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+}
+.btn.btn-outline {
+  background: var(--bg-card);
+  color: var(--tx);
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-subtle);
+}
+.btn.btn-outline:hover {
+  background: var(--tx);
+  color: var(--bg);
+  border-color: var(--tx);
+  transform: translateY(-2px);
+}
+.btn.btn-sm { padding: 9px 18px; font-size: 0.85rem; border-radius: var(--radius-xs); }
+
+/* Minimalist Top Utility Bar */
+.top-bar {
+  background: var(--topbar-bg) !important;
+  color: var(--topbar-tx) !important;
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--topbar-border) !important;
+  position: relative;
+  z-index: 101;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.top-bar .w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 28px;
+}
+.top-bar-left { display: flex; gap: 24px; align-items: center; }
+.top-bar-left span { display: inline-flex; align-items: center; gap: 6px; }
+.top-bar-right { display: flex; gap: 18px; align-items: center; }
+.top-bar a { color: var(--topbar-tx) !important; text-decoration: none; }
+.top-bar a:hover { color: var(--teal) !important; }
+
+/* Navigation Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--header-bg) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border) !important;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+header.scrolled {
+  background: var(--header-scrolled-bg) !important;
+  box-shadow: var(--shadow-subtle) !important;
+}
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+  gap: 24px;
+}
+
+/* Brand Logo (100% Transparent Without Box) */
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.brand-emblem {
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+.brand-emblem img {
+  width: 58px !important;
+  height: 58px !important;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.15));
+  transition: transform 0.25s ease;
+}
+.brand-logo:hover .brand-emblem img {
+  transform: scale(1.06);
+}
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+.brand-meta b {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--tx) !important;
+  line-height: 1.1;
+  transition: color 0.25s ease;
+}
+.brand-meta small {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--teal) !important;
+  text-transform: uppercase;
+  margin-top: 3px;
+  transition: color 0.25s ease;
+}
+
+/* Nav List */
+nav > ul {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+nav li { position: relative; }
+nav > ul > li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--tx-soft) !important;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+nav > ul > li > a:hover {
+  color: var(--tx) !important;
+  background: var(--bg-hover) !important;
+}
+nav > ul > li > a .nav-arrow {
+  font-size: 0.68rem;
+  opacity: 0.65;
+  transition: transform 0.2s ease;
+}
+nav > ul > li:hover > a .nav-arrow { transform: rotate(180deg); }
+
+/* Mega Dropdown Menus */
+.mega-menu {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-top: 3px solid var(--teal) !important;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  box-shadow: var(--shadow-elevated) !important;
+  padding: 16px;
+  min-width: 260px;
+  z-index: 110;
+}
+.mega-menu.c2 { columns: 2; min-width: 480px; column-gap: 14px; }
+.mega-menu a {
+  display: block;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--tx) !important;
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  break-inside: avoid;
+}
+.mega-menu a:hover {
+  background: var(--bg-hover) !important;
+  color: var(--cyan) !important;
+  transform: translateX(4px);
+}
+nav li:hover > .mega-menu, nav li:focus-within > .mega-menu { display: block; }
+
+/* Header Controls & Buttons */
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.btn-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--btn-icon-border) !important;
+  background: var(--btn-icon-bg) !important;
+  color: var(--btn-icon-tx) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-subtle);
+}
+.btn-icon:hover {
+  background: var(--bg-hover) !important;
+  color: var(--cyan) !important;
+  border-color: var(--border-accent) !important;
+  transform: scale(1.05);
+}
+#mobile-menu-btn { display: none; border-radius: var(--radius-sm); }
+
+/* =========================================================
+   PERFECTED MODERN HERO (LIGHT & DARK DUAL THEME)
+   ========================================================= */
+.hero-balanced {
+  position: relative;
+  background: var(--hero-bg);
+  min-height: 84vh;
+  display: flex;
+  align-items: center;
+  padding: 84px 0 76px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s ease;
+}
+.hero-balanced-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+:root .hero-balanced-bg {
+  background-image: 
+    radial-gradient(ellipse at 85% 25%, rgba(14, 165, 233, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 75%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(6, 20, 33, 0.85) 0%, rgba(6, 20, 33, 0.98) 100%),
+    url('https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+}
+[data-theme="light"] .hero-balanced-bg {
+  background-image: 
+    radial-gradient(ellipse at 85% 25%, rgba(2, 132, 199, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 75%, rgba(13, 148, 136, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(248, 250, 252, 0.88) 0%, rgba(248, 250, 252, 0.98) 100%),
+    url('https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+}
+.hero-balanced-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+  z-index: 2;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+}
+.hero-balanced-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 56px;
+  align-items: center;
+  position: relative;
+  z-index: 3;
+}
+
+/* Left Column */
+.hero-kicker-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--hero-card-bg);
+  border: 1px solid var(--border-accent);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-subtle);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--teal);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--teal);
+  animation: pulseGreen 2.2s infinite;
+}
+@keyframes pulseGreen {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+.hero-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 4.2vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: var(--tx);
+  margin-bottom: 22px;
+}
+.hero-accent-text {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.hero-subheadline {
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--tx-muted);
+  max-width: 600px;
+  margin-bottom: 34px;
+}
+.hero-action-buttons {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 34px;
+}
+.hero-action-buttons .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.35);
+  font-weight: 700;
+  color: #ffffff;
+}
+.hero-action-buttons .btn-primary:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.5);
+}
+.hero-action-buttons .btn-outline {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--tx);
+  box-shadow: var(--shadow-subtle);
+}
+.hero-action-buttons .btn-outline:hover {
+  background: var(--tx);
+  color: var(--bg);
+}
+
+.hero-jumper-strip {
+  background: var(--hero-card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  margin-bottom: 30px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.jumper-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.jumper-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hero-chip-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--tx-soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.hero-chip-link:hover, .hero-chip-link.active {
+  background: rgba(14, 165, 233, 0.15);
+  border-color: var(--cyan);
+  color: var(--cyan);
+  transform: translateY(-1px);
+}
+
+.hero-credibility-dock {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.cred-dock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cred-dock-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan);
+  flex-shrink: 0;
+}
+.cred-dock-icon svg { width: 17px; height: 17px; }
+.cred-dock-meta strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--tx);
+  line-height: 1.2;
+}
+.cred-dock-meta span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--tx-muted);
+}
+.cred-dock-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+/* Right Column: Architectural Photography Frame & Glass Conformity Card */
+.hero-visual-frame {
+  position: relative;
+}
+.hero-photo-container {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--border-light);
+  height: 480px;
+}
+.hero-photo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.hero-photo-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(6, 20, 33, 0.85) 100%);
+  pointer-events: none;
+}
+.hero-floating-card {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  background: var(--hero-card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 20px 22px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.hfc-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.hfc-title-group h3 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--tx);
+  margin: 0;
+  line-height: 1.2;
+}
+.hfc-title-group span {
+  font-size: 0.74rem;
+  color: var(--teal);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.hfc-stamp {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.hfc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px 0;
+}
+.hfc-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--tx-soft);
+  margin-bottom: 7px;
+  line-height: 1.35;
+}
+.hfc-list li svg {
+  width: 15px;
+  height: 15px;
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.hfc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 0.74rem;
+}
+.hfc-stars { color: #f59e0b; letter-spacing: 2px; }
+.hfc-rating { color: var(--tx-muted); }
+.hfc-rating strong { color: var(--tx); }
+
+.hero-stat-badge-float {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: var(--hero-card-bg);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: right;
+}
+.hero-stat-badge-float b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cyan);
+  line-height: 1;
+}
+.hero-stat-badge-float span {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--tx-muted);
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+@media (max-width: 992px) {
+  .hero-balanced-layout { grid-template-columns: 1fr; gap: 40px; }
+  .hero-balanced { padding: 60px 0 50px; }
+  .hero-photo-container { height: 400px; }
+}
+@media (max-width: 640px) {
+  .hero-action-buttons { flex-direction: column; width: 100%; }
+  .hero-action-buttons .btn { width: 100%; text-align: center; justify-content: center; }
+  .cred-dock-divider { display: none; }
+  .hero-floating-card { position: static; margin-top: 16px; }
+  .hero-photo-container { height: 260px; }
+}
+
+/* =========================================================
+   SECTION HEADERS (Editorial Standard)
+   ========================================================= */
+.sec { padding: 88px 0; }
+.sec-alt { background: var(--bg-sec); }
+.sec-header {
+  max-width: 720px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+.sec-header.left {
+  text-align: left;
+  margin-left: 0;
+}
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.sec-header h2 {
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--tx);
+  margin-bottom: 16px;
+}
+.sec-header p {
+  color: var(--tx-muted);
+  font-size: 1.05rem;
+  line-height: 1.68;
+}
+/* =========================================================
+   ANIMATED METRICS STRIP (Count-Up Numbers, Minimal Dividers)
+   ========================================================= */
+.metrics-strip {
+  background: var(--bg-sec);
+  border-bottom: 1px solid var(--border);
+  padding: 44px 0;
+}
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.metric-col {
+  padding-right: 28px;
+  border-right: 1px solid var(--border);
+}
+.metric-col:last-child { border-right: none; }
+.metric-num {
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--tx);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
+}
+.metric-num span.unit { color: var(--teal); font-weight: 700; margin-left: 2px; }
+.metric-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tx-muted);
+  line-height: 1.4;
+}
+
+/* =========================================================
+   ABOUT / TRUSTED PARTNER SECTION (Asymmetric Editorial)
+   ========================================================= */
+.about-editorial-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: center;
+}
+.about-quote {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--tx);
+  border-left: 3px solid var(--teal);
+  padding-left: 20px;
+  margin: 28px 0;
+}
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 32px;
+}
+.about-hl-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+}
+.about-hl-item b {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--tx);
+  margin-bottom: 4px;
+}
+.about-hl-item span {
+  font-size: 0.84rem;
+  color: var(--tx-muted);
+}
+.about-photo-wrapper {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid var(--border-light);
+  aspect-ratio: 4 / 4.5;
+}
+.about-photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.about-photo-wrapper:hover img { transform: scale(1.04); }
+
+/* =========================================================
+   CORE COMPLIANCE SERVICES (Image-Led Editorial Layout)
+   ========================================================= */
+.services-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.service-editorial-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-subtle);
+}
+.service-editorial-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-elevated);
+}
+.sec-media {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #0d2642;
+}
+.sec-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.service-editorial-card:hover .sec-media img { transform: scale(1.06); }
+.sec-icon-pin {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(5, 18, 30, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  display: grid;
+  place-items: center;
+  color: var(--teal);
+}
+.sec-icon-pin svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+.sec-content {
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.sec-content h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.sec-content p { color: var(--tx-muted); font-size: 0.92rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
+.sec-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cyan);
+}
+.service-editorial-card:hover .sec-link { color: var(--teal); gap: 10px; }
+
+/* =========================================================
+   ISO CERTIFICATION SEALS SHOWCASE (Clean & Well-Organized)
+   ========================================================= */
+.iso-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.iso-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--iso-accent, var(--blue));
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-subtle);
+}
+.iso-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--iso-accent, var(--teal));
+  box-shadow: var(--shadow-elevated);
+}
+.iso-seal-box {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.iso-card:hover .iso-seal-box { transform: scale(1.06); }
+.iso-card-meta h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+.iso-card-meta p {
+  font-size: 0.82rem;
+  color: var(--tx-muted);
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* =========================================================
+   INDUSTRY SECTORS (Large Photographic Tiles with Contrast)
+   ========================================================= */
+.industry-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.industry-tile {
+  min-height: 240px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  color: #fff;
+  background-size: cover;
+  background-position: center;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+.industry-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 20, 33, 0.1) 0%, rgba(6, 20, 33, 0.65) 50%, rgba(6, 20, 33, 0.96) 100%);
+  transition: background 0.3s ease;
+}
+.industry-tile:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: var(--shadow-elevated);
+}
+.industry-tile:hover::before {
+  background: linear-gradient(180deg, rgba(6, 20, 33, 0.2) 0%, rgba(6, 20, 33, 0.75) 45%, rgba(6, 20, 33, 0.98) 100%);
+}
+.tile-inner { position: relative; z-index: 2; }
+.tile-num {
+  font-family: var(--font-heading);
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.16em;
+  display: block;
+  margin-bottom: 6px;
+}
+.tile-title {
+  font-family: var(--font-heading);
+  font-size: 1.22rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+.tile-arrow {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  opacity: 0.85;
+  transform: translateX(-4px);
+  transition: all 0.25s ease;
+}
+.industry-tile:hover .tile-arrow {
+  opacity: 1;
+  color: var(--teal);
+  transform: translateX(0);
+}
+
+/* =========================================================
+   INSPECTION & TECHNICAL VERIFICATION (Varied Layout)
+   ========================================================= */
+.inspection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.inspection-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.3s ease;
+}
+.inspection-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-elevated);
+}
+.inspection-media {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #0d2642;
+}
+.inspection-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.inspection-card:hover .inspection-media img { transform: scale(1.06); }
+.inspection-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(5, 18, 30, 0.85);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.inspection-body { padding: 22px; }
+.inspection-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.inspection-body p { font-size: 0.9rem; color: var(--tx-muted); margin-bottom: 16px; }
+
+/* =========================================================
+   TRAINING & PROFESSIONAL COURSES (Filter Tabs & Spacing)
+   ========================================================= */
+.training-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--tx-soft);
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover { border-color: var(--border-accent); color: var(--tx); }
+.filter-btn.active {
+  background: var(--teal);
+  color: #061421;
+  border-color: var(--teal);
+  box-shadow: 0 4px 14px var(--green-glow);
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.course-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-subtle);
+}
+.course-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-elevated);
+}
+.course-media {
+  position: relative;
+  width: 100%;
+  height: 170px;
+  overflow: hidden;
+  background: #0d2642;
+}
+.course-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.course-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.course-meta-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.course-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.course-pill.blue { background: rgba(56, 189, 248, 0.12); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.25); }
+.course-pill.green { background: rgba(16, 185, 129, 0.12); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.25); }
+.course-body h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.course-body p { font-size: 0.88rem; color: var(--tx-muted); margin-bottom: 18px; flex-grow: 1; }
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.course-rating { font-size: 0.84rem; font-weight: 700; color: #f59e0b; }
+
+/* =========================================================
+   WHY CHOOSE US (Sophisticated Editorial Layout)
+   ========================================================= */
+.why-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.why-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px 24px;
+  transition: all 0.3s ease;
+}
+.why-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+.why-num {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--teal);
+  letter-spacing: 0.15em;
+  display: block;
+  margin-bottom: 12px;
+}
+.why-card h3 { font-size: 1.1rem; margin-bottom: 10px; }
+.why-card p { font-size: 0.88rem; color: var(--tx-muted); line-height: 1.55; margin: 0; }
+
+/* =========================================================
+   ACCREDITATION & STANDARDS ALIGNMENT (Minimal Horizontal)
+   ========================================================= */
+.accred-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.accred-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 26px 22px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+.accred-box:hover {
+  border-color: var(--teal);
+  transform: translateY(-4px);
+}
+.accred-box svg {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+}
+.accred-box h4 { font-size: 1rem; margin-bottom: 6px; }
+.accred-box p { font-size: 0.8rem; color: var(--tx-muted); margin: 0; }
+
+/* =========================================================
+   PARTNERS MARQUEE (Seamless, Continuous, Pause on Hover)
+   ========================================================= */
+.marquee-container {
+  overflow: hidden;
+  padding: 24px 0;
+  position: relative;
+}
+.marquee-container::before, .marquee-container::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100px;
+  z-index: 2;
+  pointer-events: none;
+}
+.marquee-container::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+.marquee-container::after { right: 0; background: linear-gradient(-90deg, var(--bg), transparent); }
+.marquee-track {
+  display: flex;
+  gap: 32px;
+  width: max-content;
+  animation: continuousScroll 34s linear infinite;
+}
+.marquee-container:hover .marquee-track { animation-play-state: paused; }
+@keyframes continuousScroll { to { transform: translateX(-50%); } }
+
+.partner-logo-box {
+  width: 175px;
+  height: 64px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+.partner-logo-box:hover {
+  opacity: 1;
+  border-color: var(--border-accent);
+  transform: translateY(-2px);
+}
+.partner-logo-box svg { max-width: 130px; max-height: 38px; }
+
+/* =========================================================
+   LATEST INSIGHTS & NEWS (Editorial Magazine Layout)
+   ========================================================= */
+.insights-magazine-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 36px;
+}
+.featured-article-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+.featured-article-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+}
+.fac-media {
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+}
+.fac-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.featured-article-card:hover .fac-media img { transform: scale(1.05); }
+.fac-body { padding: 32px; }
+.fac-body .meta { display: flex; gap: 10px; margin-bottom: 12px; }
+.fac-body h3 { font-size: 1.45rem; line-height: 1.3; margin-bottom: 12px; }
+.fac-body p { color: var(--tx-muted); margin-bottom: 20px; font-size: 0.96rem; }
+
+.supporting-articles-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.supporting-article-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 16px;
+  align-items: center;
+  transition: all 0.25s ease;
+}
+.supporting-article-item:hover {
+  border-color: var(--border-accent);
+  transform: translateX(4px);
+}
+.sai-media {
+  width: 100px;
+  height: 85px;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+.sai-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sai-content h4 { font-size: 1rem; margin-bottom: 4px; line-height: 1.3; }
+.sai-content span { font-size: 0.78rem; color: var(--tx-muted); }
+
+/* =========================================================
+   FINAL EXECUTIVE CTA
+   ========================================================= */
+.executive-cta {
+  background: linear-gradient(135deg, #051322 0%, #0a2136 100%);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: #fff;
+  padding: 100px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.executive-cta::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 700px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 70%);
+}
+.executive-cta .w { position: relative; z-index: 2; max-width: 820px; }
+.executive-cta h2 {
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 18px;
+  color: #fff;
+}
+.executive-cta p {
+  color: #cbd5e1;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  margin-bottom: 36px;
+}
+.cta-group {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   CONTACT & FOOTER
+   ========================================================= */
+footer {
+  background: #040e17;
+  color: #94a3b8;
+  padding: 80px 0 32px;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--border);
+}
+footer h4 { color: #fff; font-size: 1.05rem; margin-bottom: 20px; font-weight: 700; }
+footer a { display: block; padding: 5px 0; color: #94a3b8; }
+footer a:hover { color: #fff; transform: translateX(3px); }
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 48px;
+}
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.newsletter-form input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-light);
+  color: #fff;
+  border-radius: var(--radius-xs);
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  width: 100%;
+}
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 56px;
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+/* Forms */
+form { display: grid; gap: 16px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+label { font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--bg-card);
+  color: var(--tx);
+  transition: all 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+.err { color: #ef4444; font-size: 0.78rem; min-height: 1.2em; margin-top: 4px; }
+.ok {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 16px;
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}
+
+/* Sub-Pages Header */
+.page-header {
+  background: linear-gradient(135deg, #051322 0%, #0a2136 100%);
+  color: #fff;
+  padding: 72px 0 56px;
+  border-bottom: 1px solid var(--border);
+}
+.page-header h1 {
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #fff;
+}
+.page-header p { color: #cbd5e1; font-size: 1.15rem; max-width: 720px; }
+.breadcrumbs-bar {
+  background: var(--bg-sec);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+  font-size: 0.85rem;
+  color: var(--tx-muted);
+}
+.breadcrumbs-bar a { color: var(--cyan); font-weight: 600; }
+.breadcrumbs-bar a:hover { text-decoration: underline; }
+
+/* Tables & Lists */
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: var(--bg-card); border-radius: var(--radius-xs); overflow: hidden; border: 1px solid var(--border); }
+td, th { padding: 14px 18px; border-bottom: 1px solid var(--border); text-align: left; }
+th { background: var(--bg-sec); font-weight: 700; color: var(--tx); }
+details {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-xs);
+  transition: all 0.2s;
+}
+details[open] { border-color: var(--teal); }
+summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+summary::after { content: "+"; font-size: 1.4rem; color: var(--teal); font-weight: 400; }
+details[open] summary::after { content: "−"; }
+details p { margin-top: 14px; color: var(--tx-muted); }
+
+ul.check-list { list-style: none; padding: 0; }
+ul.check-list li { padding: 8px 0 8px 30px; position: relative; font-size: 0.96rem; }
+ul.check-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 20px;
+  height: 20px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+/* Executive Team Profiles */
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.team-member-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+  transition: all 0.3s ease;
+}
+.team-member-card:hover { transform: translateY(-5px); border-color: var(--border-accent); }
+.tm-photo { width: 100%; height: 260px; overflow: hidden; background: #0c1a29; }
+.tm-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.team-member-card:hover .tm-photo img { transform: scale(1.05); }
+.tm-info { padding: 22px; }
+.tm-info h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.tm-role { color: var(--cyan); font-weight: 600; font-size: 0.85rem; margin-bottom: 10px; display: block; }
+.tm-info p { color: var(--tx-muted); font-size: 0.88rem; margin: 0; }
+
+/* Modals & Back to Top */
+#back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  background: var(--green);
+  color: #fff;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  z-index: 90;
+  font-size: 1.2rem;
+  box-shadow: 0 6px 20px var(--green-glow);
+  transition: transform 0.2s;
+}
+#back-to-top:hover { transform: scale(1.1); }
+
+#search-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 15, 25, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 120;
+  display: none;
+  padding: 12vh 20px;
+}
+#search-modal .modal-box {
+  max-width: 660px;
+  margin: auto;
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+#search-modal a {
+  display: block;
+  color: var(--tx);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+  border-radius: var(--radius-xs);
+  transition: all 0.2s;
+}
+#search-modal a:hover { background: var(--bg-hover); color: var(--cyan); }
+
+/* Animation Reveal Classes */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-up.active {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive */
+@media (max-width: 1040px) {
+  nav > ul > li > a { padding: 8px 10px; font-size: 0.86rem; }
+  .brand-meta b { font-size: 1rem; }
+  .services-editorial-grid, .course-grid, .inspection-grid { grid-template-columns: 1fr 1fr; }
+  .iso-grid, .industry-grid, .why-editorial-grid, .accred-row, .team-grid { grid-template-columns: 1fr 1fr; }
+  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .metric-col:nth-child(2) { border-right: none; }
+}
+@media (max-width: 960px) {
+  .hero-editorial-grid, .about-editorial-grid, .insights-magazine-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+  #mobile-menu-btn { display: flex; }
+  .nv-btn { display: none; }
+  nav {
+    position: fixed;
+    inset: 76px 0 0;
+    background: rgba(4, 15, 25, 0.98);
+    backdrop-filter: blur(16px);
+    overflow: auto;
+    padding: 24px;
+    display: none;
+    z-index: 95;
+  }
+  nav.active { display: block; }
+  nav > ul { flex-direction: column; gap: 0; align-items: stretch; }
+  nav > ul > li > a { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 1.05rem; }
+  .mega-menu, .mega-menu.c2 {
+    display: block;
+    position: static;
+    box-shadow: none;
+    border: 0;
+    columns: 1;
+    min-width: 0;
+    padding: 8px 0 12px 14px;
+    background: none !important;
+  }
+  .mega-menu a { color: #cbd5e1; }
+  .hero-floating-stat-box { right: 10px; bottom: -14px; }
+  .top-bar-right { display: none; }
+}
+@media (max-width: 640px) {
+  .services-editorial-grid, .course-grid, .inspection-grid, .iso-grid, .industry-grid, .why-editorial-grid, .accred-row, .team-grid, .row2 { grid-template-columns: 1fr; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .metric-col { border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+  .sec { padding: 70px 0; }
+  .hero-editorial { padding: 60px 0 45px; }
+  .hero-editorial-actions { flex-direction: column; width: 100%; }
+  .hero-editorial-actions .btn { width: 100%; }
+  .top-bar-left span:nth-child(2) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .reveal-up { opacity: 1; transform: none; }
+}
+
+
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="w">
+    <div class="top-bar-left">
+      <span>✉ info@gaharwarglobal.com</span>
+      <span>☎ +91 (0) 800-GAHARWAR</span>
+    </div>
+    <div class="top-bar-right">
+      <span>IAF MLA Standards Alignment · ISO/IEC 17021 Body</span>
+      <span>·</span>
+      <a href="#contact">Global Operations</a>
+    </div>
+  </div>
+</div>
+
+<header id="main-header">
+  <div class="w nav-wrap">
+    <a class="brand-logo" href="#home" aria-label="Gaharwar Global Home">
+      <div class="brand-emblem">
+        <img src="logo.png" alt="Gaharwar Global Logo" width="56" height="56">
+      </div>
+      <div class="brand-meta">
+        <b>GAHARWAR GLOBAL</b>
+        <small>Standards · Certification · Trust</small>
+      </div>
+    </a>
+
+    <nav id="main-nav" aria-label="Primary Navigation">
+      <ul id="nav-list"></ul>
+    </nav>
+
+    <div class="header-controls">
+      <button class="btn-icon" id="search-open-btn" aria-label="Search" title="Search standards & services">⌕</button>
+      <button class="btn-icon" id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle dark/light mode">◐</button>
+      <a class="btn btn-primary btn-sm nv-btn" href="#quote">Get a Quote</a>
+      <button class="btn-icon" id="mobile-menu-btn" aria-label="Toggle Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<div id="search-modal">
+  <div class="modal-box">
+    <input id="search-input" placeholder="Search ISO standards, inspection disciplines, courses..." aria-label="Search Site">
+    <div id="search-results-list" style="margin-top:14px;"></div>
+    <p style="margin-top:20px;text-align:right;"><button class="btn btn-outline btn-sm" id="search-close-btn">Close (Esc)</button></p>
+  </div>
+</div>
+
+<main id="app-root"></main>
+
+<footer id="main-footer"></footer>
+
+<button id="back-to-top" aria-label="Back to Top">↑</button>
+
+<script>
+const $ = s => document.querySelector(s);
+const sl = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/* Authentic Curated Industrial Photography */
+const IMG = {
+  hero: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80',
+  about: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80',
+  aboutFallback: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900' width='800' height='900'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23081c30'/%3E%3Cstop offset='100%25' stop-color='%23040e1a'/%3E%3C/linearGradient%3E%3ClinearGradient id='acc' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3Cpattern id='grid' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='800' height='900' fill='url(%23bg)'/%3E%3Crect width='800' height='900' fill='url(%23grid)'/%3E%3Ccircle cx='400' cy='360' r='180' fill='none' stroke='rgba(56,189,248,0.15)' stroke-width='2' stroke-dasharray='6 4'/%3E%3Ccircle cx='400' cy='360' r='140' fill='none' stroke='rgba(16,185,129,0.2)' stroke-width='1.5'/%3E%3Cpath d='M300 480 L500 480 L460 260 L340 260 Z' fill='none' stroke='url(%23acc)' stroke-width='3'/%3E%3Cpath d='M400 220 L400 500 M260 360 L540 360' stroke='rgba(56,189,248,0.25)' stroke-width='1.5' stroke-dasharray='4 4'/%3E%3Ccircle cx='400' cy='360' r='12' fill='%2338bdf8'/%3E%3Crect x='100' y='640' width='600' height='160' rx='12' fill='rgba(15,38,59,0.8)' stroke='rgba(56,189,248,0.3)' stroke-width='1'/%3E%3Ctext x='400' y='700' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='24' text-anchor='middle' letter-spacing='2'%3EGAHARWAR GLOBAL%3C/text%3E%3Ctext x='400' y='735' fill='%232dd4bf' font-family='sans-serif' font-weight='700' font-size='15' text-anchor='middle' letter-spacing='3'%3EACCREDITED TECHNICAL LABORATORY%3C/text%3E%3Ctext x='400' y='765' fill='%2394a3b8' font-family='sans-serif' font-size='13' text-anchor='middle'%3EISO/IEC 17025 CALIBRATED %26bull; LEVEL III NDT TESTING%3C/text%3E%3C/svg%3E",
+  vision: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+  services: {
+    certification: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80',
+    inspection: 'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80',
+    testing: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80',
+    auditing: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+    training: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+    sustainability: 'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80'
+  },
+  industries: [
+    'https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'
+  ],
+  inspections: [
+    'https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1508873696983-2df5703bc20d?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1527689368864-3a821dbccc34?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1558441719-755589a850ca?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80'
+  ],
+  courses: [
+    'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1581092162384-8987c1d64718?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80'
+  ],
+  blogs: [
+    'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80',
+    'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80'
+  ],
+  team: [
+    { name: 'Dr. R. K. Gaharwar', role: 'Managing Director & Global Chairman', img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80', bio: 'Over 28 years pioneering international standards, quality governance, and global conformity assessment frameworks.' },
+    { name: 'Elena Vance, Lead Auditor', role: 'Director of Global Certification', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80', bio: 'Senior IRCA Certified Lead Auditor specializing in ISO 9001, ISO 14001, and cross-border regulatory compliance.' },
+    { name: 'Er. Vikramaditya Rathore', role: 'Head of Industrial Inspection & NDT', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80', bio: 'Certified Level III NDT Specialist directing structural audits, pressure vessels, and mega infrastructure projects.' },
+    { name: 'Sarah Lin, ESG Advisor', role: 'Head of Sustainability & Training', img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80', bio: 'Carbon accounting expert guiding enterprises through Scope 1-3 GHG protocols and ISO 42001 AI governance.' }
+  ]
+};
+
+const IC = {
+  shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+  flask: '<path d="M9 3h6M10 3v6L4 19a2 2 0 002 3h12a2 2 0 002-3l-6-10V3"/>',
+  clip: '<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+  cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5"/>',
+  leaf: '<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8"/>'
+};
+
+const SV = [
+  ['certification', 'Certification Services', 'Accredited ISO management system certification and conformity assessment services.', 'shield'],
+  ['inspection', 'Inspection Services', 'Independent third-party inspection, NDT, and industrial quality inspection.', 'search'],
+  ['testing', 'Testing & Verification', 'Technical laboratory testing, verification, and precision validation services.', 'flask'],
+  ['auditing', 'Auditing Services', 'Comprehensive management system audits, supplier audits, and regulatory compliance assessments.', 'clip'],
+  ['training', 'Business Training', 'Executive lead auditor training, internal auditor courses, and corporate workshops.', 'cap'],
+  ['sustainability', 'Sustainability & ESG', 'Environmental audits, carbon footprint accounting, GHG validation, and ESG governance.', 'leaf']
+];
+
+const CE = [
+  ['9001', 'ISO 9001:2015', 'Quality Management System', '#0284c7', 'quality'],
+  ['14001', 'ISO 14001:2015', 'Environmental Management System', '#10b981', 'env'],
+  ['45001', 'ISO 45001:2018', 'Occupational Health & Safety', '#f59e0b', 'safety'],
+  ['27001', 'ISO/IEC 27001:2022', 'Information Security Management', '#6366f1', 'security'],
+  ['22000', 'ISO 22000:2018', 'Food Safety Management System', '#0d9488', 'food'],
+  ['50001', 'ISO 50001:2018', 'Energy Management System', '#06b6d4', 'energy'],
+  ['13485', 'ISO 13485:2016', 'Medical Devices Quality Management', '#e11d48', 'medical'],
+  ['22301', 'ISO 22301:2019', 'Business Continuity Management', '#8b5cf6', 'continuity'],
+  ['21001', 'ISO 21001:2018', 'Educational Organizations Management', '#3b82f6', 'edu'],
+  ['37001', 'ISO 37001:2016', 'Anti-Bribery Management System', '#dc2626', 'bribery'],
+  ['16949', 'IATF 16949:2016', 'Automotive Quality Management System', '#64748b', 'auto'],
+  ['27701', 'ISO 27701:2019', 'Privacy Information Management', '#2563eb', 'privacy'],
+  ['3834', 'ISO 3834:2021', 'Quality Requirements for Fusion Welding', '#d97706', 'welding'],
+  ['42001', 'ISO 42001:2023', 'Artificial Intelligence Management System', '#a855f7', 'ai']
+];
+
+const IN = [
+  'Automotive', 'Oil & Gas', 'Manufacturing', 'Construction & Infrastructure',
+  'Telecommunications', 'Food Processing', 'Healthcare', 'Energy & Renewable Energy',
+  'Water Infrastructure', 'Railways', 'Information Technology', 'Education'
+];
+
+const IS = [
+  'Oil & Gas Inspection', 'Road & Bridge Inspection', 'Structural Audits',
+  'Automotive Inspection', 'Renewable Energy Inspection', 'Water Infrastructure Inspection',
+  'Fire Safety Inspection', 'EV Charging Infrastructure Inspection', 'Industrial Equipment Inspection'
+];
+
+const TC = ['All', 'Lead Auditor', 'Internal Auditor', 'Professional Training', 'Corporate Workshops', 'Awareness Training'];
+
+const CO = [
+  ['ISO 9001 Lead Auditor Training', 'Lead Auditor', 'Classroom', '5 Days (40 Hours)', '4.9 ★★★★★'],
+  ['ISO 14001 Lead Auditor Training', 'Lead Auditor', 'Online', '5 Days (40 Hours)', '4.9 ★★★★★'],
+  ['ISO 45001 Lead Auditor Training', 'Lead Auditor', 'Online', '5 Days (40 Hours)', '4.8 ★★★★★'],
+  ['ISO 27001 Lead Auditor Training', 'Lead Auditor', 'Online', '5 Days (40 Hours)', '5.0 ★★★★★'],
+  ['ISO 22000 Internal Auditor Training', 'Internal Auditor', 'Classroom', '3 Days (24 Hours)', '4.8 ★★★★★'],
+  ['IATF 16949 Internal Auditor Training', 'Internal Auditor', 'Corporate', '3 Days (24 Hours)', '4.9 ★★★★★'],
+  ['ISO 42001 AI Management Training', 'Professional Training', 'Online', '4 Days (32 Hours)', '5.0 ★★★★★'],
+  ['ESG Awareness Training', 'Awareness Training', 'Online', '2 Days (16 Hours)', '4.8 ★★★★★'],
+  ['Carbon Footprint & GHG Training', 'Professional Training', 'Corporate', '3 Days (24 Hours)', '4.9 ★★★★★'],
+  ['Automotive Core Tools Training', 'Professional Training', 'Classroom', '4 Days (32 Hours)', '4.9 ★★★★★'],
+  ['ISO 22301 Business Continuity Training', 'Lead Auditor', 'Corporate', '4 Days (32 Hours)', '4.9 ★★★★★']
+];
+
+const BC = ['Quality Management', 'ISO Certification', 'Industrial Inspection', 'Sustainability & ESG', 'Business Training', 'Industry Updates'];
+
+const PO = [
+  ['Quality Management', 'Strategic Quality Management: Transitioning to Smart ISO Conformance', 'Nov 2026', '6 min read'],
+  ['ISO Certification', 'Unlocking Global Trade & Export Markets with Accredited Certifications', 'Nov 2026', '5 min read'],
+  ['Industrial Inspection', 'The Future of Non-Destructive Testing (NDT) in Critical Infrastructure', 'Oct 2026', '7 min read'],
+  ['Sustainability & ESG', 'Navigating Corporate ESG Compliance: Measuring Scope 1, 2 & 3 Emissions', 'Oct 2026', '8 min read'],
+  ['Business Training', 'Why Executive Lead Auditor Certifications Transform Organizational Culture', 'Sep 2026', '5 min read'],
+  ['Industry Updates', 'ISO 42001: Establishing Trust & Ethical Governance in Artificial Intelligence', 'Sep 2026', '6 min read']
+];
+
+const WH = [
+  ['Professional Expertise', 'Decades of multidisciplinary engineering and accredited auditing experience across global markets.'],
+  ['Customer-Centric Approach', 'Tailored conformity solutions that integrate seamlessly with your operational workflow.'],
+  ['Industry-Focused Solutions', 'Deep sectoral knowledge across automotive, oil & gas, defense, healthcare, and infrastructure.'],
+  ['Independent & Impartial', 'Rigorous third-party evaluation ensuring unimpeachable credibility and compliance.'],
+  ['Commitment to Quality', 'Zero-compromise standards alignment adhering to IAF MLA benchmarks and international codes.'],
+  ['Transparent Processes', 'Predictable timelines, clear audit milestones, and transparent quotation without hidden costs.'],
+  ['Customized Training Solutions', 'Globally recognized coursework delivered via classroom, online live, and corporate formats.'],
+  ['Continuous Improvement', 'Ongoing surveillance audits and expert insights to foster long-term organizational excellence.']
+];
+
+const FQ = [
+  ['How do I start the ISO certification process with Gaharwar Global?', 'Simply submit a consultation or quote request. Our lead auditor team will review your organization\'s scope, perform a preliminary gap analysis, and provide a clear stage-1 and stage-2 certification roadmap.'],
+  ['Are your training courses certified and available online?', 'Yes, our courses follow international standard frameworks (including IRCA & Exemplar Global benchmarks) and are offered via interactive live online webinars, corporate on-site workshops, and classroom seminars.'],
+  ['What is the distinction between your inspection and certification services?', 'Certification verifies management system compliance against standards like ISO 9001/14001, whereas Inspection is physical, technical verification (NDT, pressure testing, structural audits) of equipment, plants, and materials.'],
+  ['How long does an ISO certification remain valid?', 'Standard ISO certificates are valid for three years, subject to successful annual surveillance audits that ensure continued conformity and continuous improvement.'],
+  ['Can Gaharwar Global handle multi-site and international enterprise certifications?', 'Yes, we provide structured group and multi-site certification programs for multinational corporations operating across different territories and regulatory jurisdictions.']
+];
+
+const M = [
+  ['Home', 'home'],
+  ['About Us', 'about', [['About Us', 'about'], ['Our Team', 'team'], ['Purpose, Vision & Mission', 'vision']]],
+  ['Services', 'services', SV.slice(0, 4).concat([SV[5]]).map(s => [s[1], s[0]]), 0],
+  ['Industries', 'industries', IN.map(n => [n, 'i-' + sl(n)]), 1],
+  ['Training', 'training', [['Training Categories', 'training'], ['Training Calendar', 'calendar'], ['Online Training', 'online'], ['Corporate Training', 'corporate']]],
+  ['Insights', 'blog', [['Blogs & Articles', 'blog'], ['News & Bulletins', 'news'], ['Documents & Forms', 'docs'], ['FAQs', 'faqs']]],
+  ['Contact', 'contact']
+];
+
+/* Official ISO SVG Seal Generator */
+const isoLogo = (code, color, type) => {
+  let iconSvg = '';
+  const isIATF = code === '16949';
+  const prefix = isIATF ? 'IATF' : 'ISO';
+  const num = isIATF ? '16949' : code;
+
+  switch(type) {
+    case 'quality':
+      iconSvg = '<path d="M33 39l4 4 9-10" stroke="' + color + '" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      break;
+    case 'env':
+      iconSvg = '<path d="M40 31c-6 0-10 5-10 10 0 5 4 8 10 8 7 0 11-4 11-10 0-4-3-8-11-8zm-5 13c3-3 6-5 9-7" stroke="' + color + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      break;
+    case 'safety':
+      iconSvg = '<path d="M40 30v18M31 39h18" stroke="' + color + '" stroke-width="3.6" stroke-linecap="round"/>';
+      break;
+    case 'security':
+      iconSvg = '<rect x="33" y="37" width="14" height="11" rx="2" fill="' + color + '"/><path d="M35 37v-4a5 5 0 0110 0v4" stroke="' + color + '" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      break;
+    case 'food':
+      iconSvg = '<path d="M35 32c0 7 9 16 9 16s9-9 9-16a9 9 0 00-18 0z" stroke="' + color + '" stroke-width="2" fill="none"/><circle cx="44" cy="32" r="2.5" fill="' + color + '"/>';
+      break;
+    case 'energy':
+      iconSvg = '<path d="M42 29l-7 11h6l-3 10 9-13h-6l4-8z" fill="' + color + '"/>';
+      break;
+    case 'medical':
+      iconSvg = '<path d="M30 39h5l3-6 4 12 3-8 3 2h5" stroke="' + color + '" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      break;
+    case 'continuity':
+      iconSvg = '<path d="M33 39a7 7 0 0112-5l-2 2m4-4v5h-5M47 39a7 7 0 01-12 5l2-2m-4 4v-5h5" stroke="' + color + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+      break;
+    case 'edu':
+      iconSvg = '<path d="M31 36l9-4 9 4-9 4-9-4zm4 6v4c0 3 5 5 5 5s5-2 5-5v-4" stroke="' + color + '" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      break;
+    case 'bribery':
+      iconSvg = '<path d="M40 30v18M33 34h14M30 42l3-8 3 8a3 3 0 01-6 0zm14 0l3-8 3 8a3 3 0 01-6 0z" stroke="' + color + '" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+      break;
+    case 'auto':
+      iconSvg = '<circle cx="34" cy="44" r="3" fill="' + color + '"/><circle cx="46" cy="44" r="3" fill="' + color + '"/><path d="M30 42l3-7h14l3 7h2v3h-24v-3z" stroke="' + color + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+      break;
+    case 'privacy':
+      iconSvg = '<path d="M40 31s-8 4-8 9c0 5 8 9 8 9s8-4 8-9c0-5-8-9-8-9zm0 6a3 3 0 100 6 3 3 0 000-6z" stroke="' + color + '" stroke-width="2" fill="none"/>';
+      break;
+    case 'welding':
+      iconSvg = '<path d="M38 30l4 5-3 2 5 6-6 4 2-5-4-3 5-3-3-6z" fill="' + color + '"/><circle cx="40" cy="45" r="1.5" fill="#fff"/>';
+      break;
+    case 'ai':
+      iconSvg = '<rect x="34" y="33" width="12" height="12" rx="2" stroke="' + color + '" stroke-width="2" fill="none"/><circle cx="40" cy="39" r="2.5" fill="' + color + '"/><path d="M34 36h-3M34 42h-3M46 36h3M46 42h3M37 33v-3M43 33v-3M37 45v3M43 45v3" stroke="' + color + '" stroke-width="1.5" stroke-linecap="round"/>';
+      break;
+    default:
+      iconSvg = '<path d="M33 39l4 4 9-9" stroke="' + color + '" stroke-width="3" fill="none" stroke-linecap="round"/>';
+  }
+
+  return '<div class="iso-seal-box"><svg viewBox="0 0 80 80" width="58" height="58" xmlns="http://www.w3.org/2000/svg">' +
+    '<circle cx="40" cy="40" r="37" fill="none" stroke="' + color + '" stroke-width="1.6" opacity="0.4" stroke-dasharray="3 2"/>' +
+    '<circle cx="40" cy="40" r="34" fill="' + color + '14" stroke="' + color + '" stroke-width="1.5"/>' +
+    '<rect x="23" y="10" width="34" height="13" rx="3" fill="' + color + '"/>' +
+    '<text x="40" y="20" text-anchor="middle" font-family=\"Manrope, sans-serif\" font-weight=\"800\" font-size=\"8.5\" fill=\"#ffffff\" letter-spacing=\"0.8\">' + prefix + '</text>' +
+    '<g>' + iconSvg + '</g>' +
+    '<rect x="18" y="52" width="44" height="15" rx="3" fill="' + color + '"/>' +
+    '<text x="40" y="63.5" text-anchor="middle" font-family=\"Manrope, sans-serif\" font-weight=\"800\" font-size=\"8.8\" fill=\"#ffffff\" letter-spacing=\"0.4\">' + num + '</text>' +
+  '</svg></div>';
+};
+
+const secHeader = (eyebrow, title, desc) =>
+  '<div class="sec-head reveal-up"><div class="eyebrow">' + eyebrow + '</div><h2>' + title + '</h2>' + (desc ? '<p>' + desc + '</p>' : '') + '</div>';
+
+/* Section Renderers */
+const certSection = () =>
+  '<section class="sec" id="sec-iso"><div class="w">' +
+  secHeader('INTERNATIONAL CONFORMITY', 'Accredited ISO Management Certifications', 'Impartial third-party assessment conforming to international IAF MLA benchmarks and regulatory codes.') +
+  '<div class="iso-grid reveal-up">' +
+  CE.map(c => '<a class="iso-card" href="#c-' + c[0] + '" style="--iso-accent:' + c[3] + ';">' + isoLogo(c[0], c[3], c[4]) + '<div class="iso-card-meta"><h3>' + c[1] + '</h3><p>' + c[2] + '</p></div></a>').join('') +
+  '</div></div></section>';
+
+const servicesSection = () =>
+  '<section class="sec sec-alt" id="sec-services"><div class="w">' +
+  secHeader('SPECIALIZED CAPABILITIES', 'Comprehensive Technical Assurance', 'From statutory management system certifications to critical engineering NDT inspections.') +
+  '<div class="services-editorial-grid reveal-up">' +
+  SV.map(s => {
+    const img = IMG.services[s[0]];
+    const icon = IC[s[3]] || IC.shield;
+    return '<a class="service-editorial-card" href="#' + s[0] + '">' +
+      '<div class="sec-media"><img src="' + img + '" alt="' + s[1] + '" loading="lazy"><div class="sec-icon-pin"><svg viewBox="0 0 24 24">' + icon + '</svg></div></div>' +
+      '<div class="sec-content"><h3>' + s[1] + '</h3><p>' + s[2] + '</p><span class="sec-link">Explore Service Scope →</span></div>' +
+      '</a>';
+  }).join('') +
+  '</div></div></section>';
+
+const industriesSection = () =>
+  '<section class="sec" id="sec-industries"><div class="w">' +
+  secHeader('CROSS-SECTORAL ASSURANCE', 'Engineered for Global Industries', 'Tailored conformity solutions aligned with high-consequence statutory and operational environments.') +
+  '<div class="industry-grid reveal-up">' +
+  IN.map((n, i) => {
+    const img = IMG.industries[i % IMG.industries.length];
+    return '<a class="industry-tile" href="#i-' + sl(n) + '" style="background-image:url(\'' + img + '\');">' +
+      '<div class="tile-inner"><span class="tile-num">SECTOR 0' + (i + 1) + '</span><h3 class="tile-title">' + n + '</h3><span class="tile-arrow">View Solutions →</span></div>' +
+      '</a>';
+  }).join('') +
+  '</div></div></section>';
+
+const inspectionSection = () =>
+  '<section class="sec sec-alt" id="sec-inspection"><div class="w">' +
+  secHeader('ASSET INTEGRITY & NDT', 'Independent Technical Inspection', 'On-site technical evaluation, structural integrity audits, and non-destructive testing.') +
+  '<div class="inspection-grid reveal-up">' +
+  IS.map((n, i) => {
+    const img = IMG.inspections[i % IMG.inspections.length];
+    return '<a class="inspection-card" href="#n-' + sl(n) + '">' +
+      '<div class="inspection-media"><img src="' + img + '" alt="' + n + '" loading="lazy"><span class="inspection-tag">Third-Party Inspection</span></div>' +
+      '<div class="inspection-body"><h3>' + n + '</h3><p>Comprehensive technical inspection, ultrasonic NDT, asset condition monitoring, and safety verification certificates.</p><span class="sec-link">Learn More →</span></div>' +
+      '</a>';
+  }).join('') +
+  '</div><div style="margin-top:42px;text-align:center;"><a class="btn btn-primary" href="#quote">Request On-Site Inspection</a></div></div></section>';
+
+const trainingSection = () =>
+  '<section class="sec" id="sec-training"><div class="w">' +
+  secHeader('EXECUTIVE ACADEMY', 'Accredited Lead Auditor Qualifications', 'Certified training programs benchmarked against international IRCA and Exemplar Global standards.') +
+  '<div class="training-filter-bar reveal-up" id="tf-bar">' +
+  '<button class="filter-btn active" data-filter="All">All Courses</button>' +
+  TC.slice(1).map(t => '<button class="filter-btn" data-filter="' + t + '">' + t + '</button>').join('') +
+  '</div>' +
+  '<div class="course-grid reveal-up" id="course-container">' +
+  crsHtml(CO) +
+  '</div><div style="margin-top:42px;text-align:center;"><a class="btn btn-outline" href="#training">Explore Training Calendar & Cohorts →</a></div></div></section>';
+
+function crsHtml(courses) {
+  return courses.map(c => {
+    const idx = CO.indexOf(c);
+    const img = IMG.courses[idx % IMG.courses.length];
+    return '<div class="course-card">' +
+      '<div class="course-media"><img src="' + img + '" alt="' + c[0] + '" loading="lazy"></div>' +
+      '<div class="course-body">' +
+        '<div class="course-meta-tags"><span class="course-pill blue">' + c[1] + '</span><span class="course-pill green">' + c[2] + '</span></div>' +
+        '<h3>' + c[0] + '</h3>' +
+        '<p>Intensive implementation, compliance auditing, and case study simulation. Duration: ' + c[3] + '.</p>' +
+        '<div class="course-footer">' +
+          '<span class="course-rating">' + c[4] + '</span>' +
+          '<a class="btn btn-outline btn-sm" href="#t-' + idx + '">Details</a>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+const whySection = () =>
+  '<section class="sec sec-alt" id="sec-why"><div class="w">' +
+  secHeader('THE GAHARWAR ASSURANCE', 'Why Leading Organizations Choose Us', 'Independent integrity, technical proficiency, and global regulatory credibility.') +
+  '<div class="why-editorial-grid reveal-up">' +
+  WH.map((w, i) => '<div class="why-card"><span class="why-num">PILLAR 0' + (i + 1) + '</span><h3>' + w[0] + '</h3><p>' + w[1] + '</p></div>').join('') +
+  '</div></div></section>';
+
+const accredSection = () => {
+  const badges = [
+    { title: 'IAF MLA Alignment', sub: 'Signatory standards conformity for international trade recognition', color: '#0284c7', icon: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>' },
+    { title: 'ISO/IEC 17021 Conformity', sub: 'Auditing and certification body operational excellence', color: '#10b981', icon: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>' },
+    { title: 'IRCA Benchmark Syllabus', sub: 'Auditor competency mapped to international benchmark criteria', color: '#f59e0b', icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>' },
+    { title: 'Independent NDT & CE Mark', sub: 'Structural integrity, ultrasonic testing, and third-party verification', color: '#8b5cf6', icon: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>' }
+  ];
+  return '<section class="sec" id="sec-accred"><div class="w">' +
+    secHeader('GLOBAL RECOGNITION', 'Accreditation & Standards Alignment', 'Meeting the world\'s most demanding conformity frameworks.') +
+    '<div class="accred-row reveal-up">' +
+    badges.map(b => '<div class="accred-box"><svg viewBox="0 0 24 24" fill="none" stroke="' + b.color + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + b.icon + '</svg><h4>' + b.title + '</h4><p>' + b.sub + '</p></div>').join('') +
+    '</div></div></section>';
+};
+
+const marqueeSection = () => {
+  const brands = [
+    { name: 'SIEMENS', sub: 'Energy & Automation' },
+    { name: 'BOSCH', sub: 'Engineering' },
+    { name: 'ABB', sub: 'Robotics & Motion' },
+    { name: 'SCHNEIDER', sub: 'Electric Systems' },
+    { name: 'SHELL', sub: 'Global Energy' },
+    { name: 'HYUNDAI', sub: 'Heavy Industries' },
+    { name: 'TATA', sub: 'Projects Limited' },
+    { name: 'GE', sub: 'Power & Aviation' },
+    { name: 'ALSTOM', sub: 'Rail Infrastructure' },
+    { name: 'VESTAS', sub: 'Wind Power' },
+    { name: 'PHILIPS', sub: 'Healthcare Tech' },
+    { name: 'TOYOTA', sub: 'Manufacturing' }
+  ];
+  const items = brands.map(b => '<div class="partner-logo-box"><svg viewBox="0 0 160 50" xmlns="http://www.w3.org/2000/svg"><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Manrope, sans-serif" font-weight="800" font-size="16" fill="var(--tx)" letter-spacing="1">' + b.name + '</text><text x="50%" y="82%" dominant-baseline="middle" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="600" font-size="8" fill="var(--tx-muted)" letter-spacing="0.5">' + b.sub + '</text></svg></div>').join('');
+  return '<section class="marquee-container" aria-label="Partner Logos"><div class="marquee-track">' + items + items + '</div></section>';
+};
+
+const insightsSection = () =>
+  '<section class="sec sec-alt" id="sec-insights"><div class="w">' +
+  secHeader('EDITORIAL & REGULATORY', 'Latest Technical Insights & Bulletins', 'Perspectives from Gaharwar Global\'s audit directorate.') +
+  '<div class="insights-magazine-grid reveal-up">' +
+    '<a class="featured-article-card" href="#p-0">' +
+      '<div class="fac-media"><img src="' + IMG.blogs[0] + '" alt="' + PO[0][1] + '" loading="lazy"></div>' +
+      '<div class="fac-body">' +
+        '<div class="meta"><span class="course-pill blue">' + PO[0][0] + '</span><span class="course-pill green">' + PO[0][3] + '</span></div>' +
+        '<h3>' + PO[0][1] + '</h3>' +
+        '<p>Transitioning from routine compliance to proactive smart management systems that optimize operational yield and market access.</p>' +
+        '<span class="sec-link">Read Full Briefing →</span>' +
+      '</div>' +
+    '</a>' +
+    '<div class="supporting-articles-stack">' +
+      PO.slice(1, 4).map((p, i) => {
+        const idx = i + 1;
+        return '<a class="supporting-article-item" href="#p-' + idx + '">' +
+          '<div class="sai-media"><img src="' + IMG.blogs[idx] + '" alt="' + p[1] + '" loading="lazy"></div>' +
+          '<div class="sai-content"><h4>' + p[1] + '</h4><span>' + p[0] + ' · ' + p[2] + '</span></div>' +
+          '</a>';
+      }).join('') +
+    '</div>' +
+  '</div></div></section>';
+
+const executiveCta = () =>
+  '<section class="executive-cta"><div class="w reveal-up">' +
+  '<h2>Ready to Strengthen Your Operational Excellence?</h2>' +
+  '<p>Connect with our technical directorate to discuss accredited ISO certification, industrial plant inspections, or corporate auditor training programs.</p>' +
+  '<div class="cta-group">' +
+    '<a class="btn btn-primary" href="#quote">Request Official Quotation</a>' +
+    '<a class="btn btn-outline" href="#contact">Contact Technical Desk</a>' +
+  '</div>' +
+  '</div></section>';
+
+const cf = (id, q) =>
+  '<form id="' + id + '" novalidate>' +
+    '<div class="row2">' +
+      '<div><label>Full Name *</label><input name="n" placeholder="e.g. Elena Vance" required><div class="err"></div></div>' +
+      '<div><label>Work Email *</label><input name="e" type="email" placeholder="elena@company.com" required><div class="err"></div></div>' +
+    '</div>' +
+    '<div class="row2">' +
+      '<div><label>Phone Number</label><input name="p" type="tel" placeholder="+91 ..."></div>' +
+      '<div><label>Company / Organization</label><input name="c" placeholder="Enterprise Name"></div>' +
+    '</div>' +
+    '<div><label>Service or Standard Required</label><select>' +
+      SV.map(s => '<option>' + s[1] + '</option>').join('') +
+      '<option>Specific ISO Standard (e.g. ISO 9001 / 14001 / 27001)</option>' +
+      '<option>Custom Inspection / Non-Destructive Testing</option>' +
+      '<option>Lead Auditor Training Cohort</option>' +
+    '</select></div>' +
+    '<div><label>Scope Description ' + (q ? '' : '*') + '</label><textarea name="m" rows="4" placeholder="Detail your certification scope, manufacturing facility locations, or audit deadlines..." ' + (q ? '' : 'required') + '></textarea><div class="err"></div></div>' +
+    '<button class="btn btn-primary" style="margin-top:6px;">' + (q ? 'Submit Quotation Request' : 'Send Message to Lead Auditor') + '</button>' +
+    '<div class="ok" hidden>✓ Thank you! Your submission has been securely routed to Gaharwar Global\'s audit coordinators. A technical lead will respond within 24 business hours.</div>' +
+  '</form>';
+
+const pageTemplate = (title, subtitle, content, breadcrumb) =>
+  '<div class="page-header"><div class="w"><h1>' + title + '</h1><p>' + (subtitle || '') + '</p></div></div>' +
+  '<div class="breadcrumbs-bar"><div class="w"><a href="#home">Home</a> › ' + (breadcrumb ? breadcrumb + ' › ' : '') + title + '</div></div>' +
+  content;
+
+const bodyTemplate = (t, items, imgUrl) =>
+  '<section class="sec"><div class="w"><div class="about-editorial-grid"><div>' +
+  '<p style="font-size:1.1rem;line-height:1.75;margin-bottom:22px;">Gaharwar Global delivers world-class accredited solutions designed to help organizations fulfill statutory requirements, achieve global market access, and enhance continuous operational quality.</p>' +
+  '<h3 style="margin-top:24px;margin-bottom:14px;">Key Audit & Delivery Milestones:</h3>' +
+  '<ul class="check-list">' + ((items || ['Preliminary Scope Analysis & Gap Assessment', 'Documentation Review & Stage-1 Audit', 'On-Site Technical Verification & Stage-2 Evaluation', 'Official Certification Issuance & Annual Surveillance']).map(i => '<li>' + i + '</li>').join('')) + '</ul>' +
+  '<div style="margin-top:32px;"><a class="btn btn-primary" href="#quote">Request Official Proposal</a></div>' +
+  '</div><div class="about-photo-wrapper"><img src="' + (imgUrl || IMG.services.certification) + '" alt="' + t + '" loading="lazy"></div></div>' +
+  '<div class="why-editorial-grid" style="margin-top:56px;">' +
+  [['01. Discovery', 'Initial consultation, requirement definition, and gap review.'], ['02. Proposal', 'Transparent scope definition, timelines, and competitive audit costing.'], ['03. Verification', 'Rigorous on-site evaluation by certified IRCA lead auditors.'], ['04. Certification', 'Formal accredited certificate delivery and surveillance support.']].map(x => '<div class="why-card"><span class="why-num">STAGE ' + x[0].slice(0, 2) + '</span><h3>' + x[0].slice(4) + '</h3><p>' + x[1] + '</p></div>').join('') +
+  '</div></div></section>' + executiveCta();
+
+/* Routes Dictionary */
+const R = {};
+
+R.home = () =>
+  '<section class="hero-balanced">' +
+    '<div class="hero-balanced-bg"></div>' +
+    '<div class="hero-balanced-grid-lines"></div>' +
+    '<div class="w" style="position:relative;z-index:3;">' +
+      '<div class="hero-balanced-layout">' +
+        '<div>' +
+          '<div class="hero-kicker-pill">' +
+            '<span class="pulse-dot"></span>' +
+            '<span>ACCREDITED QUALITY &amp; STANDARDS PARTNER • ISO/IEC 17021-1</span>' +
+          '</div>' +
+          '<h1 class="hero-headline">' +
+            'Building Trust Through <br>' +
+            '<span class="hero-accent-text">Quality, Standards</span> &amp; <br>' +
+            'Global Conformity.' +
+          '</h1>' +
+          '<p class="hero-subheadline">' +
+            'Empowering forward-thinking enterprises with globally recognized ISO certification, independent technical inspection, accredited auditor training, and sustainability ESG assurance.' +
+          '</p>' +
+          '<div class="hero-action-buttons">' +
+            '<a class="btn btn-primary" href="#services">' +
+              '<span>Explore Services &amp; Standards</span>' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+            '</a>' +
+            '<a class="btn btn-outline" href="#quote">Request Audit Proposal</a>' +
+          '</div>' +
+          '<div class="hero-jumper-strip">' +
+            '<span class="jumper-title">Fast Standards Access:</span>' +
+            '<div class="jumper-chips">' +
+              '<a class="hero-chip-link active" href="#c-9001">ISO 9001 Quality</a>' +
+              '<a class="hero-chip-link" href="#c-14001">ISO 14001 Environment</a>' +
+              '<a class="hero-chip-link" href="#c-45001">ISO 45001 Health &amp; Safety</a>' +
+              '<a class="hero-chip-link" href="#c-27001">ISO 27001 InfoSec</a>' +
+              '<a class="hero-chip-link" href="#c-16949">IATF 16949 Auto</a>' +
+              '<a class="hero-chip-link" href="#n-oil-gas-inspection">NDT Testing</a>' +
+            '</div>' +
+          '</div>' +
+          '<div class="hero-credibility-dock">' +
+            '<div class="cred-dock-item">' +
+              '<div class="cred-dock-icon">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>' +
+              '</div>' +
+              '<div class="cred-dock-meta">' +
+                '<strong>100% Impartial</strong>' +
+                '<span>Third-Party Oversight</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cred-dock-divider"></div>' +
+            '<div class="cred-dock-item">' +
+              '<div class="cred-dock-icon">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>' +
+              '</div>' +
+              '<div class="cred-dock-meta">' +
+                '<strong>IRCA Aligned</strong>' +
+                '<span>Lead Auditor Training</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="cred-dock-divider"></div>' +
+            '<div class="cred-dock-item">' +
+              '<div class="cred-dock-icon">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' +
+              '</div>' +
+              '<div class="cred-dock-meta">' +
+                '<strong>Global Recognition</strong>' +
+                '<span>Accepted Worldwide</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="hero-visual-frame">' +
+          '<div class="hero-photo-container">' +
+            '<img src="' + IMG.hero + '" alt="Gaharwar Global Certified Inspection Engineers" loading="eager">' +
+            '<div class="hero-photo-gradient"></div>' +
+          '</div>' +
+          '<div class="hero-stat-badge-float">' +
+            '<b>99.8%</b>' +
+            '<span>First-Time Compliance</span>' +
+          '</div>' +
+          '<div class="hero-floating-card">' +
+            '<div class="hfc-header">' +
+              '<div class="hfc-title-group">' +
+                '<h3>Accredited Global Conformity</h3>' +
+                '<span>ISO/IEC 17021-1 CERTIFIED REGISTRAR</span>' +
+              '</div>' +
+              '<div class="hfc-stamp">' +
+                '<svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="3 2"/><circle cx="20" cy="20" r="14" fill="var(--bg-card)" stroke="var(--teal)" stroke-width="1.5"/><path d="M14 20l4 4 8-9" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '</div>' +
+            '</div>' +
+            '<ul class="hfc-list">' +
+              '<li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 100% Impartial Third-Party Assessment</li>' +
+              '<li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> IRCA &amp; IAF Benchmark Aligned</li>' +
+              '<li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Specialized Industrial &amp; NDT Technical Audits</li>' +
+              '<li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Rapid Turnaround &amp; Transparent Process</li>' +
+            '</ul>' +
+            '<div class="hfc-footer">' +
+              '<div class="hfc-stars">★★★★★</div>' +
+              '<div class="hfc-rating"><strong>4.95 / 5.0</strong> Global Client Satisfaction</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</section>' +
+
+  '<div class="metrics-strip">' +
+    '<div class="w">' +
+      '<div class="metrics-grid">' +
+        '<div class="metric-col"><div class="metric-num"><span class="counter" data-target="25">25</span><span class="unit">+</span></div><div class="metric-label">Years of Multidisciplinary Experience</div></div>' +
+        '<div class="metric-col"><div class="metric-num"><span class="counter" data-target="14">14</span><span class="unit">+</span></div><div class="metric-label">Accredited ISO Management Standards</div></div>' +
+        '<div class="metric-col"><div class="metric-num"><span class="counter" data-target="100">100</span><span class="unit">%</span></div><div class="metric-label">Impartial Third-Party Assessments</div></div>' +
+        '<div class="metric-col"><div class="metric-num"><span class="counter" data-target="10000">10,000</span><span class="unit">+</span></div><div class="metric-label">Certified Lead Auditors Worldwide</div></div>' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+
+  '<section class="sec" id="sec-about"><div class="w">' +
+    '<div class="about-editorial-grid">' +
+      '<div class="reveal-up">' +
+        '<div class="eyebrow">ABOUT GAHARWAR GLOBAL</div>' +
+        '<h2>Your Trusted Partner in Global Quality & Technical Assurance</h2>' +
+        '<p class="about-quote">"We safeguard organizational reputation by delivering independent, unimpeachable audits recognized across global markets."</p>' +
+        '<p style="color:var(--tx-muted);font-size:1.05rem;line-height:1.75;">Gaharwar Global operates at the intersection of international regulatory compliance and industrial operational distinction. Our accredited auditors and Level III inspection engineers assess complex assets, supply chains, and management systems across energy, manufacturing, infrastructure, and technology.</p>' +
+        '<div class="about-highlights">' +
+          '<div class="about-hl-item"><b>100% Impartiality</b><span>Governed by strict ISO/IEC 17021 codes of conduct</span></div>' +
+          '<div class="about-hl-item"><b>Global Portability</b><span>Certificates aligned with international trade recognition</span></div>' +
+        '</div>' +
+        '<div style="margin-top:32px;"><a class="btn btn-outline" href="#about">Learn More About Our Governance →</a></div>' +
+      '</div>' +
+      '<div class="about-photo-wrapper reveal-up">' +
+        '<img src="' + IMG.about + '" onerror="this.onerror=null;this.src=IMG.aboutFallback;" alt="Gaharwar Global Technical Laboratory" loading="lazy">' +
+      '</div>' +
+    '</div>' +
+  '</div></section>' +
+
+  certSection() +
+  servicesSection() +
+  industriesSection() +
+  inspectionSection() +
+  trainingSection() +
+  whySection() +
+  accredSection() +
+  marqueeSection() +
+  insightsSection() +
+  executiveCta() +
+
+  '<section class="sec" id="sec-contact"><div class="w">' +
+    secHeader('TECHNICAL DESK', 'Initiate an Inspection or Audit Inquiry', 'Connect directly with our regional audit coordinators and lead engineers.') +
+    '<div class="about-editorial-grid reveal-up">' +
+      cf('f1') +
+      '<div>' +
+        '<div class="why-card" style="padding:32px;margin-bottom:20px;">' +
+          '<h3 style="margin-bottom:16px;">Global Audit Directorate</h3>' +
+          '<p style="margin-bottom:12px;"><strong>Direct Technical Desk:</strong> +91 (0) 800-GAHARWAR<br><strong>Auditing Coordinator:</strong> audits@gaharwarglobal.com<br><strong>General Inquiries:</strong> info@gaharwarglobal.com<br><strong>Corporate Locations:</strong> Central Operations & Regional Verification Hubs</p>' +
+          '<div style="margin-top:18px;"><span class="course-pill green">✓ IAF Standards Aligned</span> <span class="course-pill blue">✓ ISO/IEC 17021 Body</span></div>' +
+        '</div>' +
+        '<div class="about-photo-wrapper" style="aspect-ratio:16/9;height:200px;"><img src="' + IMG.vision + '" alt="Corporate Office"></div>' +
+      '</div>' +
+    '</div>' +
+  '</div></section>';
+
+/* Sub-Pages */
+R.about = () => pageTemplate('About Gaharwar Global', 'Building an enduring culture of unimpeachable quality, certified safety, and sustainable industrial growth.', bodyTemplate('Corporate Profile', ['Independent third-party governance', 'Multi-sectoral technical audit proficiency', 'Fast, transparent, and technology-driven audit workflows', 'Global recognition across international trade jurisdictions'], IMG.about));
+
+R.team = () => pageTemplate('Executive Leadership & Audit Council', 'Distinguished technical directors, lead auditors, and sustainability experts guiding Gaharwar Global.',
+  '<section class="sec"><div class="w">' +
+  secHeader('LEADERSHIP COUNCIL', 'Executive Board & Lead Auditors', 'Guiding international conformity, impartiality, and technical excellence.') +
+  '<div class="team-grid reveal-up">' +
+  IMG.team.map(m => '<div class="team-member-card"><div class="tm-photo"><img src="' + m.img + '" alt="' + m.name + '" loading="lazy"></div><div class="tm-info"><h3>' + m.name + '</h3><span class="tm-role">' + m.role + '</span><p>' + m.bio + '</p></div></div>').join('') +
+  '</div></div></section>' + executiveCta(), 'About Us');
+
+R.vision = () => pageTemplate('Purpose, Vision & Core Values', 'Our foundational philosophy powering industrial trust and conformity worldwide.',
+  '<section class="sec"><div class="w"><div class="services-editorial-grid reveal-up">' + [
+    ['Our Purpose', 'To protect life, property, and environmental integrity by establishing unquestioned conformity and excellence in global commerce.', IMG.services.certification],
+    ['Our Vision', 'To be the world\'s most trusted benchmark for independent conformity assessment, technical inspection, and workforce empowerment.', IMG.vision],
+    ['Our Core Values', 'Impartiality, technical precision, relentless client commitment, environmental stewardship, and continuous innovation.', IMG.services.sustainability]
+  ].map(v => '<div class="service-editorial-card"><div class="sec-media"><img src="' + v[2] + '" alt="' + v[0] + '" loading="lazy"></div><div class="sec-content"><h3>' + v[0] + '</h3><p>' + v[1] + '</p></div></div>').join('') +
+  '</div></div></section>' + executiveCta(), 'About Us');
+
+R.services = () => pageTemplate('Our Core Services', 'Comprehensive conformity assessment, technical inspection, laboratory testing, and accredited training.', servicesSection() + executiveCta());
+
+R.certification = () => pageTemplate('Accredited Certification Services', 'Management system certification conforming to international ISO standards.', certSection() + executiveCta(), 'Services');
+
+R.inspection = () => pageTemplate('Independent Inspection Services', 'Third-party asset integrity verification, non-destructive testing, and vendor inspections.', inspectionSection() + executiveCta(), 'Services');
+
+R.testing = () => pageTemplate('Testing & Verification Services', 'Advanced laboratory testing, material characterization, and compliance validation.', bodyTemplate('Testing & Verification Capabilities', ['Mechanical and metallurgical testing', 'Chemical and environmental emission analysis', 'Electrical safety and EMC testing', 'On-site non-destructive testing (NDT)'], IMG.services.testing), 'Services');
+
+R.auditing = () => pageTemplate('Auditing & Compliance Assessments', 'Impartial second-party and third-party management system and supply chain audits.', bodyTemplate('Auditing Frameworks', ['Internal audit outsourcing & readiness audits', 'Supplier quality and ethical vendor audits', 'Statutory compliance and safety audits', 'Integrated management system (IMS) evaluation'], IMG.services.auditing), 'Services');
+
+R.sustainability = () => pageTemplate('Sustainability & ESG Assurance', 'Empowering organizations to fulfill global climate standards and ESG reporting mandates.', bodyTemplate('Sustainability Services', ['ISO 14064 Carbon Footprint & GHG verification', 'Energy management (ISO 50001) audits', 'Corporate Sustainability Reporting (CSRD / BRSR)', 'Renewable energy system validation'], IMG.services.sustainability), 'Services');
+
+R.industries = () => pageTemplate('Industries We Serve', 'Engineered conformity solutions tailored to specific statutory and operating environments.', industriesSection() + executiveCta());
+
+R.training = () => pageTemplate('Business Training & Academy', 'Accredited lead auditor courses, internal auditor workshops, and executive seminars.', trainingSection() + executiveCta());
+
+R.calendar = () => pageTemplate('Training Calendar 2026-2027', 'Upcoming accredited auditor courses and corporate workshop schedules.',
+  '<section class="sec"><div class="w">' +
+  secHeader('COHORT SCHEDULE', 'Upcoming Lead Auditor Sessions', 'Reserve your place in upcoming accredited training cohorts.') +
+  '<div style="overflow-x:auto;"><table><tr><th>Course Title</th><th>Accreditation Scope</th><th>Delivery Mode</th><th>Dates</th><th>Enrollment</th></tr>' +
+  CO.map((c, i) => '<tr><td><strong>' + c[0] + '</strong></td><td><span class="course-pill blue">' + c[1] + '</span></td><td>' + c[2] + '</td><td>Nov / Dec 2026</td><td><a class="btn btn-outline btn-sm" href="#t-' + i + '">Enroll Now</a></td></tr>').join('') +
+  '</table></div></div></section>' + executiveCta(), 'Training');
+
+R.online = () => pageTemplate('Online Live Interactive Training', 'Virtual training delivered by accredited lead auditors with real-time case studies.', bodyTemplate('Virtual Learning Experience', ['Live interactive virtual classrooms with master lead auditors', 'Comprehensive digital course materials and mock audit workshops', 'Globally verifiable course completion certification', 'Flexible weekend and evening cohort schedules'], IMG.courses[3]), 'Training');
+
+R.corporate = () => pageTemplate('Corporate & In-House Workshops', 'Customized training tailored to your organization\'s specific operational challenges.', bodyTemplate('Corporate Training Solutions', ['Customized curriculum mapped to company SOPs', 'Confidential on-site auditor training for enterprise teams', 'Practical internal audit simulation on live processes', 'Measurable pre- and post-training competency assessments'], IMG.courses[5]), 'Training');
+
+R.blog = () => pageTemplate('Knowledge Hub & Insights', 'Authoritative perspectives on quality, ISO standards, and technical safety.', insightsSection());
+
+R.news = () => pageTemplate('Company News & Regulatory Updates', 'The latest accreditations, industry recognitions, and regulatory bulletins.',
+  '<section class="sec"><div class="w">' +
+  secHeader('ANNOUNCEMENTS', 'Press Releases & Accreditations', 'Official notices and standard updates.') +
+  '<div class="course-grid reveal-up">' +
+  PO.slice(3).map((p, i) => {
+    const idx = i + 3;
+    return '<a class="course-card" href="#p-' + idx + '">' +
+      '<div class="course-media"><img src="' + IMG.blogs[idx] + '" alt="' + p[1] + '" loading="lazy"></div>' +
+      '<div class="course-body"><div class="course-meta-tags"><span class="course-pill blue">' + p[0] + '</span></div><h3>' + p[1] + '</h3><p>' + p[2] + ' — Technical briefing for industry practitioners.</p><span class="sec-link">Read Bulletin →</span></div>' +
+      '</a>';
+  }).join('') +
+  '</div></div></section>');
+
+R.docs = () => pageTemplate('Documents & Resources', 'Download official standard briefs, application forms, and audit brochures.',
+  '<section class="sec"><div class="w">' +
+  secHeader('DOWNLOADS', 'Official Guides & Application Forms', 'Essential compliance resources and guidance documents.') +
+  '<table><tr><th>Document Title</th><th>Category</th><th>Format</th><th>Action</th></tr>' +
+  '<tr><td><strong>Gaharwar Global Corporate Capabilities Brochure</strong></td><td>Corporate Profile</td><td>PDF (3.2 MB)</td><td><a class="sec-link" href="#quote">Request Copy</a></td></tr>' +
+  '<tr><td><strong>ISO Certification Application & Scope Questionnaire</strong></td><td>Application Form</td><td>PDF (1.1 MB)</td><td><a class="sec-link" href="#quote">Download Form</a></td></tr>' +
+  '<tr><td><strong>Industrial Inspection & NDT Service Catalog</strong></td><td>Technical Catalog</td><td>PDF (4.5 MB)</td><td><a class="sec-link" href="#quote">Request Copy</a></td></tr>' +
+  '<tr><td><strong>Lead Auditor Training Prospectus 2026-2027</strong></td><td>Training Guide</td><td>PDF (2.8 MB)</td><td><a class="sec-link" href="#quote">Download Guide</a></td></tr>' +
+  '</table></div></section>', 'Resources');
+
+R.faqs = () => pageTemplate('Frequently Asked Questions', 'Clear answers regarding certification steps, timelines, costs, and audit scope.',
+  '<section class="sec"><div class="w">' +
+  secHeader('KNOWLEDGE BASE', 'Frequently Asked Questions', 'Clear information on audit timelines, certification cycles, and accreditations.') +
+  FQ.map(f => '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>').join('') +
+  '</div></section>');
+
+R.career = () => pageTemplate('Career Opportunities at Gaharwar Global', 'Join our team of international lead auditors, inspectors, and standards specialists.', bodyTemplate('Careers at Gaharwar Global', ['Senior ISO Lead Auditor positions (IRCA / Exemplar Global Certified)', 'NDT Level II & Level III Inspection Engineers', 'Environmental & ESG Sustainability Analysts', 'Send your CV directly to careers@gaharwarglobal.com'], IMG.about));
+
+R.contact = () => pageTemplate('Contact Our Technical Desk', 'Connect directly with our regional audit coordinators and lead engineers.',
+  '<section class="sec"><div class="w"><div class="about-editorial-grid reveal-up">' +
+  cf('f2') +
+  '<div>' +
+    '<div class="why-card" style="padding:32px;margin-bottom:20px;">' +
+      '<h3 style="margin-bottom:16px;">Global Audit Directorate</h3>' +
+      '<p style="margin-bottom:12px;"><strong>Direct Technical Desk:</strong> +91 (0) 800-GAHARWAR<br><strong>Auditing Coordinator:</strong> audits@gaharwarglobal.com<br><strong>General Inquiries:</strong> info@gaharwarglobal.com<br><strong>Corporate Locations:</strong> Central Operations & Regional Verification Hubs</p>' +
+      '<div style="margin-top:18px;"><span class="course-pill green">✓ IAF Standards Aligned</span> <span class="course-pill blue">✓ ISO/IEC 17021 Body</span></div>' +
+    '</div>' +
+    '<div class="about-photo-wrapper" style="aspect-ratio:16/9;height:200px;"><img src="' + IMG.vision + '" alt="Corporate Office"></div>' +
+  '</div>' +
+  '</div></div></section>');
+
+R.quote = () => pageTemplate('Request an Official Quotation', 'Submit your company scope to receive an itemized, competitive audit proposal.',
+  '<section class="sec"><div class="w" style="max-width:800px;margin:auto;"><div class="why-card" style="padding:36px;">' +
+  secHeader('QUOTATION REQUEST', 'Accredited Audit Proposal', 'Receive a transparent, itemized quotation tailored to your scope.') +
+  cf('f3', 1) +
+  '</div></div></section>');
+
+R.privacy = () => pageTemplate('Privacy & Confidentiality Policy', 'Our commitment to data protection and information confidentiality.',
+  '<section class="sec"><div class="w"><div class="why-card" style="padding:36px;"><p style="font-size:1.05rem;line-height:1.8;">Gaharwar Global respects your privacy and ensures all client documentation, audit findings, proprietary trade secrets, and organizational data submitted for conformity assessment are maintained in absolute confidence in compliance with ISO/IEC 17021 and international privacy regulations.</p></div></div></section>');
+
+R.terms = () => pageTemplate('Terms of Engagement', 'Governing principles for audit, inspection, and certification services.',
+  '<section class="sec"><div class="w"><div class="why-card" style="padding:36px;"><p style="font-size:1.05rem;line-height:1.8;">All audit and certification agreements are executed under formal, legally binding confidentiality agreements and standard conformity assessment codes. Gaharwar Global maintains rigorous impartiality across all inspection and auditing activities.</p></div></div></section>');
+
+/* Dynamic Routers */
+const dyn = h => {
+  let m;
+  if ((m = h.match(/^c-(\d+)$/))) {
+    const c = CE.find(x => x[0] === m[1]);
+    if (c) {
+      return pageTemplate(c[1] + ' – ' + c[2], 'Accredited international standard certification for organizational excellence.', bodyTemplate(c[1] + ' Certification Scope', ['ISO Standard Requirements & Organizational Gap Analysis', 'Stage 1 Documentation Review & Stage 2 On-Site Verification', 'Certification Issuance with IAF Recognition Conformity', 'Annual Surveillance Audits and Continuous Re-Certification'], IMG.services.certification), 'Certification');
+    }
+  }
+  if ((m = h.match(/^i-(.+)$/))) {
+    const n = IN.find(x => sl(x) === m[1]);
+    if (n) {
+      const idx = IN.indexOf(n);
+      return pageTemplate(n + ' Industry Solutions', 'Engineered conformity, quality inspection, and risk mitigation for the ' + n + ' sector.', bodyTemplate(n + ' Sector Overview', ['Industry-specific regulatory compliance and audit protocols', 'Statutory quality inspection, asset integrity, and safety assessments', 'Supply chain verification and Tier-1 / Tier-2 supplier audits', 'Executive auditor training customized to sector standards'], IMG.industries[idx % IMG.industries.length]), 'Industry');
+    }
+  }
+  if ((m = h.match(/^n-(.+)$/))) {
+    const n = IS.find(x => sl(x) === m[1]);
+    if (n) {
+      const idx = IS.indexOf(n);
+      return pageTemplate(n, 'Independent technical verification and safety integrity assessment.', bodyTemplate(n + ' Detailed Scope', ['On-site physical inspection and non-destructive testing (NDT)', 'Asset condition monitoring and mechanical failure analysis', 'Regulatory statutory compliance reporting and third-party verification certificates', 'Witness testing and vendor shop inspections'], IMG.inspections[idx % IMG.inspections.length]), 'Inspection');
+    }
+  }
+  if ((m = h.match(/^t-(\d+)$/))) {
+    const c = CO[m[1]];
+    if (c) {
+      const idx = parseInt(m[1], 10);
+      return pageTemplate(c[0], c[1] + ' · ' + c[2] + ' · Duration: ' + c[3], bodyTemplate(c[0], ['Accredited lead auditor syllabus aligned with international bodies', 'Live case studies, real-world mock audits, and interactive group work', 'Comprehensive examination and globally verifiable credential', 'Continuous professional development (CPD) credits awarded'], IMG.courses[idx % IMG.courses.length]), 'Training');
+    }
+  }
+  if ((m = h.match(/^p-(\d+)$/))) {
+    const p = PO[m[1]];
+    if (p) {
+      const idx = parseInt(m[1], 10);
+      return pageTemplate(p[1], p[0] + ' · Published ' + p[2] + ' · ' + p[3], '<section class="sec"><div class="w"><div class="about-editorial-grid"><div><p style="font-size:1.15rem;line-height:1.8;margin-bottom:20px;">Organizations operating in competitive international markets face escalating regulatory scrutiny and stakeholder demand for verified quality. This technical briefing examines how proactive adoption of international standards builds enduring organizational resilience.</p><p style="color:var(--tx-muted);line-height:1.8;margin-bottom:28px;">By aligning management systems with rigorous audit protocols, modern enterprises streamline operations, reduce waste, mitigate non-conformities, and unlock lucrative cross-border export opportunities.</p><a class="btn btn-primary" href="#quote">Consult with the Author</a></div><div class="about-photo-wrapper"><img src="' + IMG.blogs[idx % IMG.blogs.length] + '" alt="' + p[1] + '"></div></div></div></section>', 'Insights');
+    }
+  }
+};
+
+const titles = Object.keys(R).map(k => [k.replace(/^./, c => c.toUpperCase()), k])
+  .concat(CE.map(c => [c[1] + ' ' + c[2], 'c-' + c[0]]))
+  .concat(IN.map(n => [n + ' Industry Solutions', 'i-' + sl(n)]))
+  .concat(CO.map((c, i) => [c[0], 't-' + i]))
+  .concat(IS.map(n => [n, 'n-' + sl(n)]));
+
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  let v = R[h] ? R[h]() : dyn(h);
+  if (!v) {
+    v = pageTemplate('Page Not Found', 'The requested resource could not be located.', '<section class="sec"><div class="w" style="text-align:center;padding:50px 0;"><p style="margin-bottom:24px;font-size:1.1rem;color:var(--tx-muted);">Please return to the homepage or use the search index.</p><a class="btn btn-primary" href="#home">Return to Homepage</a></div></section>');
+  }
+  $('#app-root').innerHTML = v;
+  const t = (v.match(/<h1>(.*?)<\/h1>/) || [0, 'Gaharwar Global'])[1].replace(/<[^>]+>/g, '');
+  document.title = (h === 'home' ? 'Gaharwar Global – Standards, Certification & Technical Inspection' : t + ' | Gaharwar Global');
+  const metaDesc = $('meta[name="description"]') || $('meta[name=description]'); if (metaDesc) { metaDesc.content = (v.match(/<div class="page-header">.*?<p>(.*?)<\/p>/) || [0, ''])[1] || 'Accredited ISO certification, independent technical inspection, lead auditor training, and sustainability solutions.'; }
+  $('#main-nav').classList.remove('active');
+  window.scrollTo(0, 0);
+  bindEvents();
+}
+
+function bindEvents() {
+  // Intersection Observer for Scroll Reveals
+  const reveals = document.querySelectorAll('.reveal-up');
+  const revObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        revObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => {
+    revObserver.observe(el);
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight + 100) el.classList.add('active');
+  });
+
+  // Count-up numbers animation
+  const counters = document.querySelectorAll('.counter');
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.target, 10);
+        animateCount(el, target, 1400);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.2 });
+  counters.forEach(c => countObserver.observe(c));
+
+  // Form submit handling
+  document.querySelectorAll('form').forEach(f => {
+    f.onsubmit = e => {
+      e.preventDefault();
+      let ok = 1;
+      f.querySelectorAll('[required]').forEach(i => {
+        const m = i.nextElementSibling;
+        const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value));
+        if (m) m.textContent = bad ? (i.type === 'email' ? 'Please enter a valid work email' : 'Required') : '';
+        if (bad) ok = 0;
+      });
+      if (ok) {
+        const okBox = f.querySelector('.ok');
+        if (okBox) okBox.hidden = false;
+        f.reset();
+      }
+    };
+  });
+
+  // Training filter tab handling
+  const tfBar = $('#tf-bar');
+  if (tfBar) {
+    tfBar.onclick = e => {
+      if (!e.target.classList.contains('filter-btn')) return;
+      tfBar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === e.target));
+      const f = e.target.dataset.filter;
+      const filtered = f === 'All' ? CO : CO.filter(x => x[1] === f);
+      $('#course-container').innerHTML = crsHtml(filtered);
+    };
+  }
+
+  // Hero Interactive Standards Switcher
+  const heroTags = document.querySelectorAll('.hero-std-tag');
+  if (heroTags.length) {
+    const stdData = {
+      '9001': { title: 'ISO 9001:2015', desc: 'Quality Management Systems — Requirements for International Industrial Excellence', code: 'IAF MLA / ISO 17021-1', status: 'SURVEILLANCE COMPLIANT' },
+      '14001': { title: 'ISO 14001:2015', desc: 'Environmental Management Systems — Lifecycle Sustainability & Carbon Protocol Verification', code: 'IAF MLA / ISO 17021-2', status: 'AUDITED & ACTIVE' },
+      '45001': { title: 'ISO 45001:2018', desc: 'Occupational Health & Safety Systems — Zero-Harm Risk Prevention Frameworks', code: 'IAF MLA / ISO 17021-10', status: 'CONFORMITY VERIFIED' },
+      '27001': { title: 'ISO/IEC 27001:2022', desc: 'Information Security, Cybersecurity & Privacy Protection Management Systems', code: 'IAF MLA / ISO 27006', status: 'SECURITY HARDENED' },
+      '16949': { title: 'IATF 16949:2016', desc: 'Automotive Quality Management — Global OEM Supply Chain Quality Standards', code: 'IATF Recognized Body', status: 'SUPPLIER CERTIFIED' }
+    };
+    heroTags.forEach(tag => {
+      tag.addEventListener('mouseenter', () => {
+        const c = tag.dataset.code;
+        if (!c || !stdData[c]) return;
+        heroTags.forEach(t => t.classList.remove('active'));
+        tag.classList.add('active');
+        const st = $('#hero-spec-standard');
+        const sd = $('#hero-spec-desc');
+        const sc = $('#hero-spec-code');
+        const ss = $('#hero-spec-status');
+        if (st) st.textContent = stdData[c].title;
+        if (sd) sd.textContent = stdData[c].desc;
+        if (sc) sc.textContent = stdData[c].code;
+        if (ss) ss.textContent = stdData[c].status;
+      });
+    });
+  }
+
+}
+
+function animateCount(elem, target, duration) {
+  let start = 0;
+  const startTime = performance.now();
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Easing: easeOutExpo
+    const ease = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+    const current = Math.floor(ease * target);
+    elem.textContent = current >= 1000 ? current.toLocaleString() : current;
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    } else {
+      elem.textContent = target >= 1000 ? target.toLocaleString() : target;
+    }
+  }
+  requestAnimationFrame(update);
+}
+
+/* Build Navigation Menu */
+$('#nav-list').innerHTML = M.map(m =>
+  '<li><a href="#' + m[1] + '">' + m[0] + (m[2] ? ' <span class="nav-arrow">▾</span>' : '') + '</a>' +
+  (m[2] ? '<div class="mega-menu ' + (m[3] ? 'c2' : '') + '">' + m[2].map(s => '<a href="#' + s[1] + '">' + s[0] + '</a>').join('') + '</div>' : '') +
+  '</li>'
+).join('');
+
+/* Build Footer */
+$('#main-footer').innerHTML =
+  '<div class="w">' +
+    '<div class="footer-grid">' +
+      '<div>' +
+        '<div class="brand-emblem" style="margin-bottom:16px;"><img src="logo.png" alt="Gaharwar Global Logo" width="56" height="56"></div>' +
+        '<h4 style="margin-bottom:6px;">GAHARWAR GLOBAL</h4>' +
+        '<p style="line-height:1.65;margin-bottom:20px;">Your accredited international partner in ISO certification, technical inspection, and workforce excellence.</p>' +
+        '<div class="top-bar-right" style="display:flex;"><a href="#home">LinkedIn</a> · <a href="#home">Twitter/X</a> · <a href="#home">Facebook</a></div>' +
+      '</div>' +
+      '<div><h4>Quick Navigation</h4>' + [['About Gaharwar Global', 'about'], ['Conformity Services', 'services'], ['Industry Coverage', 'industries'], ['Training Academy', 'training'], ['Audit Council', 'team'], ['Technical Inquiries', 'contact']].map(l => '<a href="#' + l[1] + '">' + l[0] + '</a>').join('') + '</div>' +
+      '<div><h4>Core Capabilities</h4>' + SV.map(s => '<a href="#' + s[0] + '">' + s[1] + '</a>').join('') + '</div>' +
+      '<div><h4>Regulatory & Subscriptions</h4><a href="#privacy">Privacy & Confidentiality</a><a href="#terms">Terms of Engagement</a><a href="#faqs">Frequently Asked Questions</a><a href="#quote">Request Official Quotation</a><form class="newsletter-form" onsubmit="event.preventDefault();this.innerHTML=\'<span style=\\x22color:var(--teal);font-size:0.85rem;\\x22>✓ Subscribed to Technical Bulletins.</span>\';"><input type="email" required placeholder="Enter work email" aria-label="Newsletter Email"><button class="btn btn-primary btn-sm" style="flex-shrink:0;">Join</button></form></div>' +
+    '</div>' +
+    '<div class="footer-bottom"><span>© 2026 Gaharwar Global. All rights reserved. International standards conformity assessment.</span><span>Committed to IAF MLA & ISO Benchmarks</span></div>' +
+  '</div>';
+
+/* Global Listeners */
+addEventListener('hashchange', route);
+addEventListener('scroll', () => {
+  const scrolled = scrollY > 20;
+  $('#main-header').classList.toggle('scrolled', scrolled);
+  $('#back-to-top').style.display = scrollY > 500 ? 'block' : 'none';
+}, { passive: true });
+
+$('#back-to-top').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+$('#mobile-menu-btn').onclick = () => $('#main-nav').classList.toggle('active');
+
+$('#theme-toggle-btn').onclick = () => {
+  const r = document.documentElement;
+  const current = r.getAttribute('data-theme') || 'dark';
+  const next = current === 'dark' ? 'light' : 'dark';
+  r.setAttribute('data-theme', next);
+  try { localStorage.setItem('gg-theme', next); } catch(e) {}
+};
+
+// Auto-restore saved theme
+try {
+  const saved = localStorage.getItem('gg-theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+} catch(e) {}
+
+$('#search-open-btn').onclick = () => {
+  $('#search-modal').style.display = 'block';
+  $('#search-input').focus();
+};
+$('#search-close-btn').onclick = () => { $('#search-modal').style.display = 'none'; };
+
+$('#search-input').oninput = e => {
+  const q = e.target.value.toLowerCase().trim();
+  $('#search-results-list').innerHTML = q ?
+    titles.filter(t => t[0].toLowerCase().includes(q)).slice(0, 8).map(t =>
+      '<a href="#' + t[1] + '" onclick="$(\'#search-modal\').style.display=\'none\'">' + t[0] + '</a>'
+    ).join('') || '<p style="color:var(--tx-muted);padding:10px 0;">No matching standards or services located.</p>'
+    : '';
+};
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('#search-modal').style.display = 'none';
+});
+
+// Initialize Router safely
+if (!location.hash || location.hash === '#' || location.hash === '') {
+  location.hash = '#home';
+}
+route();
+</script>
+</body>
+</html>

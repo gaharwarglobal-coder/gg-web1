@@ -22,7 +22,14 @@ export async function updatePageSectionAction(
   });
 
   // Revalidate both admin and public route
+  revalidatePath('/', 'layout');
   revalidatePath('/');
+  revalidatePath('/services');
+  revalidatePath('/industries');
+  revalidatePath('/training');
+  revalidatePath('/calendar');
+  revalidatePath('/faqs');
+  revalidatePath('/docs');
   revalidatePath(`/${updated.page.slug === 'home' ? '' : updated.page.slug}`);
   revalidatePath(`/admin/pages/${updated.pageId}`);
 

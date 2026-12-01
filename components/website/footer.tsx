@@ -1,65 +1,116 @@
 import React from 'react';
 import Link from 'next/link';
-import prisma from '@/lib/prisma';
+import { getDynamicServices, getSiteSettingsData } from '@/lib/cms-data';
+import { NewsletterForm } from './newsletter-form';
 
 export async function Footer() {
-  const settings = await prisma.siteSettings.findUnique({
-    where: { id: 'default' },
-  });
+  const [settings, services] = await Promise.all([
+    getSiteSettingsData(),
+    getDynamicServices(),
+  ]);
 
-  const footerNav = settings?.footerNavigation as any;
-  const columns = footerNav?.columns || [];
+  const quickLinks = [
+    { label: 'About Gaharwar Global', href: '/about' },
+    { label: 'Conformity Services', href: '/services' },
+    { label: 'Industry Coverage', href: '/industries' },
+    { label: 'Training Academy', href: '/training' },
+    { label: 'Audit Council', href: '/team' },
+    { label: 'Technical Inquiries', href: '/contact' },
+  ];
+
+  const social = settings.socialLinks;
 
   return (
-    <footer className="bg-[#040e17] text-slate-400 border-t border-white/10 pt-16 pb-8 text-sm">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 pb-12 border-b border-white/10">
-          {/* Brand Col */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-3">
+    <footer id="main-footer">
+      <div className="w">
+        <div className="footer-grid">
+          <div>
+            <div
+              className="brand-emblem"
+              style={{ marginBottom: 16, justifyContent: 'flex-start' }}
+            >
               <img
-                src={settings?.logoUrl || '/logo.png'}
-                alt="Logo"
-                className="w-10 h-10 object-contain"
+                src={settings.logoUrl}
+                alt={`${settings.companyName} Logo`}
+                width={56}
+                height={56}
               />
-              <span className="text-lg font-bold text-white tracking-wide">
-                {settings?.companyName || 'GAHARWAR GLOBAL'}
-              </span>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed">
-              Your accredited international partner in ISO certification, technical inspection, and workforce excellence.
+            <h4 style={{ marginBottom: 6 }}>
+              {settings.companyName.toUpperCase()}
+            </h4>
+            <p style={{ lineHeight: 1.65, marginBottom: 20 }}>
+              Your accredited international partner in ISO certification,
+              technical inspection, and workforce excellence.
             </p>
-            <div className="text-xs text-slate-500">
-              <p>{settings?.address}</p>
-              <p className="mt-1">{settings?.phone}</p>
+            <div
+              style={{
+                display: 'flex',
+                gap: 10,
+                alignItems: 'center',
+                flexWrap: 'wrap',
+              }}
+            >
+              <a
+                href={social.linkedin || 'https://linkedin.com'}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-block', padding: 0 }}
+              >
+                LinkedIn
+              </a>
+              <span>·</span>
+              <a
+                href={social.twitter || 'https://twitter.com'}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-block', padding: 0 }}
+              >
+                Twitter/X
+              </a>
+              <span>·</span>
+              <a
+                href={social.facebook || 'https://facebook.com'}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'inline-block', padding: 0 }}
+              >
+                Facebook
+              </a>
             </div>
           </div>
 
-          {/* Dynamic Footer Columns */}
-          {columns.map((col: any, idx: number) => (
-            <div key={idx} className="space-y-3">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-                {col.title}
-              </h3>
-              <ul className="space-y-2 text-xs">
-                {col.links?.map((link: any, linkIdx: number) => (
-                  <li key={linkIdx}>
-                    <Link
-                      href={link.href}
-                      className="hover:text-teal-400 transition"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div>
+            <h4>Quick Navigation</h4>
+            {quickLinks.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h4>Core Capabilities</h4>
+            {services.map((s) => (
+              <Link key={s.slug} href={`/services/${s.slug}`}>
+                {s.title}
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h4>Regulatory &amp; Subscriptions</h4>
+            <Link href="/privacy">Privacy &amp; Confidentiality</Link>
+            <Link href="/terms">Terms of Engagement</Link>
+            <Link href="/faqs">Frequently Asked Questions</Link>
+            <Link href="/quote">Request Official Quotation</Link>
+            <NewsletterForm />
+          </div>
         </div>
 
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>{settings?.copyrightText || '© 2026 Gaharwar Global. All rights reserved.'}</p>
-          <p>Committed to IAF MLA & ISO Benchmarks · ISO/IEC 17021 Body</p>
+        <div className="footer-bottom">
+          <span>{settings.copyrightText}</span>
+          <span>Committed to IAF MLA &amp; ISO Benchmarks</span>
         </div>
       </div>
     </footer>

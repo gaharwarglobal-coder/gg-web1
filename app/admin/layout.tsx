@@ -1,23 +1,33 @@
 import React from 'react';
+import { getSessionUser } from '@/lib/auth';
 import { AdminSidebar } from '@/components/admin/admin-sidebar';
 import { AdminHeader } from '@/components/admin/admin-header';
+import { AdminShell } from '@/components/admin/admin-shell';
 
 export const dynamic = 'force-dynamic';
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const user = await getSessionUser();
+
+  if (!user) {
+    return (
+      <AdminShell isAuthenticated={false} sidebar={null} header={null}>
+        {children}
+      </AdminShell>
+    );
+  }
+
   return (
-    <div className="flex h-screen bg-slate-100 dark:bg-slate-950 overflow-hidden font-sans">
-      <AdminSidebar />
-      <div className="flex flex-col flex-1 overflow-hidden">
-        <AdminHeader />
-        <main className="flex-1 overflow-y-auto p-6 md:p-8">
-          <div className="max-w-7xl mx-auto">{children}</div>
-        </main>
-      </div>
-    </div>
+    <AdminShell
+      isAuthenticated={true}
+      sidebar={<AdminSidebar />}
+      header={<AdminHeader />}
+    >
+      {children}
+    </AdminShell>
   );
 }

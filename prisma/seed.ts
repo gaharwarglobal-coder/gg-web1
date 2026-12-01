@@ -1,5 +1,9 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import {
+  DEFAULT_BLOG_POSTS_SEED,
+  DEFAULT_HOME_SECTIONS,
+} from '../lib/section-defaults';
 
 const prisma = new PrismaClient();
 
@@ -330,7 +334,7 @@ Key drivers include:
     },
   ];
 
-  for (const p of posts) {
+  for (const p of DEFAULT_BLOG_POSTS_SEED) {
     await prisma.blogPost.upsert({
       where: { slug: p.slug },
       update: p,
@@ -338,18 +342,18 @@ Key drivers include:
     });
   }
 
-  // 6. Home Page with Configurable Dynamic Sections
+  // 6. Home Page with All Configurable Dynamic Sections
   const homePage = await prisma.page.upsert({
     where: { slug: 'home' },
     update: {
-      title: 'Home',
+      title: 'Home Page',
       isPublished: true,
       isSystem: true,
       metaTitle: 'Gaharwar Global – Standards, Certification & Technical Inspection',
       metaDescription: 'Accredited ISO management system certification, industrial inspection, and executive auditor qualifications.',
     },
     create: {
-      title: 'Home',
+      title: 'Home Page',
       slug: 'home',
       isPublished: true,
       isSystem: true,
@@ -358,171 +362,19 @@ Key drivers include:
     },
   });
 
-  // Clear existing sections to seed clean real data
   await prisma.pageSection.deleteMany({ where: { pageId: homePage.id } });
 
-  const homeSections = [
-    {
-      pageId: homePage.id,
-      name: 'Hero Section',
-      type: 'HERO',
-      order: 1,
-      isVisible: true,
-      config: {
-        badge: 'ACCREDITED QUALITY & STANDARDS PARTNER • ISO/IEC 17021-1',
-        heading: 'Building Trust Through Quality, Standards & Global Conformity',
-        subheading: 'Standards · Certification · Technical Inspection · Lead Auditor Qualifications',
-        description: 'Empowering forward-thinking enterprises with globally recognized ISO certification, independent technical inspection, accredited auditor training, and sustainability ESG assurance.',
-        backgroundImageUrl: 'https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80',
-        buttons: [
-          { label: 'Explore Services & Standards', href: '/services', variant: 'primary' },
-          { label: 'Request Audit Proposal', href: '/contact', variant: 'secondary' },
-        ],
-        items: [
-          { title: 'Experience', value: '25+', subtitle: 'Years Multidisciplinary Audit History' },
-          { title: 'Standards', value: '14+', subtitle: 'Accredited ISO Management Standards' },
-          { title: 'Auditors', value: '10,000+', subtitle: 'Certified Lead Auditors Worldwide' },
-        ],
+  for (const sec of DEFAULT_HOME_SECTIONS) {
+    await prisma.pageSection.create({
+      data: {
+        pageId: homePage.id,
+        name: sec.name,
+        type: sec.type,
+        order: sec.order,
+        isVisible: sec.isVisible,
+        config: sec.config,
       },
-    },
-    {
-      pageId: homePage.id,
-      name: 'About Company Section',
-      type: 'ABOUT',
-      order: 2,
-      isVisible: true,
-      config: {
-        badge: 'ABOUT GAHARWAR GLOBAL',
-        heading: 'Your Trusted Partner in Global Quality & Technical Assurance',
-        subheading: '"We safeguard organizational reputation by delivering independent, unimpeachable audits recognized across global markets."',
-        description: 'Gaharwar Global operates at the intersection of international regulatory compliance and industrial operational distinction. Our accredited auditors and Level III inspection engineers assess complex assets, supply chains, and management systems across energy, manufacturing, infrastructure, and technology.',
-        images: [{ url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80', alt: 'Gaharwar Global Technical Facility' }],
-        items: [
-          { title: '100% Impartiality', description: 'Governed by strict ISO/IEC 17021 codes of conduct.' },
-          { title: 'Global Portability', description: 'Certificates aligned with international IAF trade recognition.' },
-          { title: 'Technical Integrity', description: 'Certified Level III NDT Engineers and IRCA Lead Auditors.' },
-          { title: 'Rapid Turnaround', description: 'Transparent audit milestones without bureaucratic delays.' },
-        ],
-        buttons: [{ label: 'Learn More About Our Governance', href: '/about' }],
-      },
-    },
-    {
-      pageId: homePage.id,
-      name: 'Services Section',
-      type: 'SERVICES',
-      order: 3,
-      isVisible: true,
-      config: {
-        badge: 'SPECIALIZED CAPABILITIES',
-        heading: 'Comprehensive Technical Assurance & Compliance',
-        description: 'From statutory management system certifications to critical engineering NDT inspections.',
-        items: [
-          {
-            title: 'Certification Services',
-            description: 'Accredited ISO management system certification across ISO 9001, 14001, 45001, 27001, and IATF 16949.',
-            icon: 'ShieldCheck',
-            link: '/services/certification',
-          },
-          {
-            title: 'Inspection Services',
-            description: 'Independent third-party inspection, ultrasonic NDT, and industrial asset integrity verification.',
-            icon: 'Search',
-            link: '/services/inspection',
-          },
-          {
-            title: 'Testing & Verification',
-            description: 'Precision laboratory testing, chemical and emissions analysis, and mechanical validation.',
-            icon: 'Zap',
-            link: '/services/testing',
-          },
-          {
-            title: 'Auditing Services',
-            description: 'Comprehensive second-party supplier audits, ethical vendor reviews, and statutory gap analysis.',
-            icon: 'Layers',
-            link: '/services/auditing',
-          },
-          {
-            title: 'Business Training',
-            description: 'Executive lead auditor courses and corporate workshops benchmarked to IRCA frameworks.',
-            icon: 'Award',
-            link: '/training',
-          },
-          {
-            title: 'Sustainability & ESG',
-            description: 'ISO 14064 carbon footprint accounting, ISO 50001 energy audits, and ESG assurance.',
-            icon: 'Globe',
-            link: '/services/sustainability',
-          },
-        ],
-      },
-    },
-    {
-      pageId: homePage.id,
-      name: 'Stats & Achievements',
-      type: 'STATS',
-      order: 4,
-      isVisible: true,
-      config: {
-        items: [
-          { title: 'Years Experience', value: '25+', subtitle: 'Decades of Technical Precision', icon: 'Award' },
-          { title: 'ISO Standards', value: '14+', subtitle: 'Accredited Global Frameworks', icon: 'TrendingUp' },
-          { title: 'Third-Party Audits', value: '100%', subtitle: 'Completely Impartial Verification', icon: 'Users' },
-          { title: 'Lead Auditors Certified', value: '10,000+', subtitle: 'Graduates Operating Worldwide', icon: 'Globe2' },
-        ],
-      },
-    },
-    {
-      pageId: homePage.id,
-      name: 'Client Testimonials',
-      type: 'TESTIMONIALS',
-      order: 5,
-      isVisible: true,
-      config: {
-        badge: 'EXECUTIVE REPUTATION',
-        heading: 'Trusted by Global Enterprise Leaders',
-        description: 'Hear from technology directors and plant heads who rely on Gaharwar Global for uncompromised certification and technical inspection.',
-        items: [
-          {
-            title: 'Rajesh K. Sharma',
-            subtitle: 'VP of Quality, Heavy Engineering Works',
-            description: 'Gaharwar Global’s rigorous Level III NDT inspection and ISO 9001 audit allowed us to qualify as a Tier-1 vendor for critical public infrastructure projects.',
-            imageUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
-          },
-          {
-            title: 'Dr. Ananya Sen',
-            subtitle: 'Director of Operations, Pharma BioTech',
-            description: 'Their clean and disciplined ISO 14001 and ISO 45001 certification lifecycle helped us achieve environmental compliance across our three manufacturing units.',
-            imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
-          },
-          {
-            title: 'Marcus Thorne',
-            subtitle: 'Head of Supply Chain, Automotive Assemblies',
-            description: 'The auditor team possessed genuine shop-floor engineering insight. Their IATF 16949 audit was thorough, objective, and deeply professional.',
-            imageUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80',
-          },
-        ],
-      },
-    },
-    {
-      pageId: homePage.id,
-      name: 'Executive CTA',
-      type: 'CTA',
-      order: 6,
-      isVisible: true,
-      config: {
-        badge: 'IMPARTIAL VERIFICATION',
-        heading: 'Ready to Strengthen Your Operational Excellence?',
-        description: 'Connect with our technical directorate to discuss accredited ISO certification, industrial plant inspections, or corporate auditor training programs.',
-        buttons: [
-          { label: 'Request Official Quotation', href: '/contact', variant: 'primary' },
-          { label: 'Explore Core Standards', href: '/services', variant: 'secondary' },
-        ],
-      },
-    },
-  ];
-
-  for (const sec of homeSections) {
-    await prisma.pageSection.create({ data: sec });
+    });
   }
 
   console.log('Seeding completed successfully!');

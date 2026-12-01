@@ -38,6 +38,8 @@ export async function upsertServiceAction(data: {
         order: data.order ?? 0,
       },
     });
+    revalidatePath('/', 'layout');
+    revalidatePath('/');
     revalidatePath('/services');
     revalidatePath(`/services/${slug}`);
     revalidatePath('/admin/services');
@@ -59,6 +61,8 @@ export async function upsertServiceAction(data: {
     },
   });
 
+  revalidatePath('/', 'layout');
+  revalidatePath('/');
   revalidatePath('/services');
   revalidatePath('/admin/services');
   return { success: true, service: created };
@@ -71,6 +75,8 @@ export async function deleteServiceAction(id: string) {
     where: { id },
   });
 
+  revalidatePath('/', 'layout');
+  revalidatePath('/');
   revalidatePath('/services');
   revalidatePath('/admin/services');
 }

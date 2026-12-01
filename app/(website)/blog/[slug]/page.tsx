@@ -1,72 +1,103 @@
 import React from 'react';
-import prisma from '@/lib/prisma';
-import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { formatDate } from '@/lib/utils';
-import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
-
-interface BlogPostPageProps {
-  params: {
-    slug: string;
-  };
-}
+import { notFound } from 'next/navigation';
+import prisma from '@/lib/prisma';
+import { INSIGHTS_POSTS } from '@/lib/site-data';
+import { PageHeaderTemplate } from '@/components/website/sections';
 
 export const revalidate = 0;
 
-export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = await prisma.blogPost.findUnique({
-    where: { slug: params.slug },
-  });
+export default async function BlogPostPage({
+  params,
+}: {
+  params: { slug: string };
+}) {
+  let dbPost = null;
+  try {
+    dbPost = await prisma.blogPost.findUnique({
+      where: { slug: params.slug },
+    });
+  } catch {
+    // Fallback to static insights
+  }
 
-  if (!post) {
+  const staticPost =
+    INSIGHTS_POSTS.find((p) => p.slug === params.slug) ||
+    INSIGHTS_POSTS.find((p) => String(p.id) === params.slug);
+
+  if (!dbPost && !staticPost) {
     notFound();
   }
 
+  const title = dbPost?.title || staticPost!.title;
+  const subtitle = dbPost
+    ? `${dbPost.authorName} · ${dbPost.readTime || '5 min read'}`
+    : `${staticPost!.category} · Published ${staticPost!.date} · ${staticPost!.readTime}`;
+  const image = dbPost?.coverImage || staticPost!.image;
+
   return (
-    <div className="py-16 sm:py-24">
-      <div className="container mx-auto px-4 max-w-4xl">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition mb-8"
-        >
-          <ArrowLeft size={16} /> Back to All Articles
-        </Link>
+    <PageHeaderTemplate
+      title={title}
+      subtitle={subtitle}
+      breadcrumb="Insights"
+      breadcrumbHref="/blog"
+    >
+      <section className="sec">
+        <div className="w">
+          <div className="about-editorial-grid">
+            <div>
+              {dbPost ? (
+                <div
+                  style={{
+                    fontSize: '1.08rem',
+                    lineHeight: 1.8,
+                    whiteSpace: 'pre-line',
+                    marginBottom: 28,
+                    color: 'var(--tx-soft)',
+                  }}
+                >
+                  {dbPost.content}
+                </div>
+              ) : (
+                <>
+                  <p
+                    style={{
+                      fontSize: '1.15rem',
+                      lineHeight: 1.8,
+                      marginBottom: 20,
+                    }}
+                  >
+                    Organizations operating in competitive international markets
+                    face escalating regulatory scrutiny and stakeholder demand
+                    for verified quality. This technical briefing examines how
+                    proactive adoption of international standards builds
+                    enduring organizational resilience.
+                  </p>
+                  <p
+                    style={{
+                      color: 'var(--tx-muted)',
+                      lineHeight: 1.8,
+                      marginBottom: 28,
+                    }}
+                  >
+                    By aligning management systems with rigorous audit
+                    protocols, modern enterprises streamline operations, reduce
+                    waste, mitigate non-conformities, and unlock lucrative
+                    cross-border export opportunities.
+                  </p>
+                </>
+              )}
+              <Link className="btn btn-primary" href="/quote">
+                Consult with the Author
+              </Link>
+            </div>
 
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-6 leading-tight">
-          {post.title}
-        </h1>
-
-        <div className="flex flex-wrap items-center gap-6 text-xs text-slate-400 pb-8 mb-8 border-b border-white/10">
-          <span className="flex items-center gap-1.5">
-            <User size={14} className="text-teal-400" />
-            {post.authorName}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Calendar size={14} className="text-teal-400" />
-            {formatDate(post.publishedAt)}
-          </span>
-          {post.readTime && (
-            <span className="flex items-center gap-1.5">
-              <Clock size={14} className="text-teal-400" />
-              {post.readTime}
-            </span>
-          )}
-        </div>
-
-        {post.coverImage && (
-          <div className="relative aspect-video rounded-2xl overflow-hidden mb-10 border border-white/10 shadow-2xl">
-            <img
-              src={post.coverImage}
-              alt={post.title}
-              className="w-full h-full object-cover"
-            />
+            <div className="about-photo-wrapper">
+              <img src={image} alt={title} />
+            </div>
           </div>
-        )}
-
-        <div className="prose prose-invert prose-lg max-w-none text-slate-300 space-y-6 leading-relaxed whitespace-pre-line">
-          {post.content}
         </div>
-      </div>
-    </div>
+      </section>
+    </PageHeaderTemplate>
   );
 }

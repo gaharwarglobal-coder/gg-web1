@@ -36,7 +36,10 @@ export async function upsertBlogAction(data: {
         categoryId: data.categoryId,
       },
     });
+    revalidatePath('/', 'layout');
+    revalidatePath('/');
     revalidatePath('/blog');
+    revalidatePath('/news');
     revalidatePath(`/blog/${slug}`);
     revalidatePath('/admin/blogs');
     return { success: true, post: updated };
@@ -56,7 +59,10 @@ export async function upsertBlogAction(data: {
     },
   });
 
+  revalidatePath('/', 'layout');
+  revalidatePath('/');
   revalidatePath('/blog');
+  revalidatePath('/news');
   revalidatePath('/admin/blogs');
   return { success: true, post: created };
 }
@@ -68,7 +74,10 @@ export async function deleteBlogAction(id: string) {
     where: { id },
   });
 
+  revalidatePath('/', 'layout');
+  revalidatePath('/');
   revalidatePath('/blog');
+  revalidatePath('/news');
   revalidatePath('/admin/blogs');
   return { success: true };
 }

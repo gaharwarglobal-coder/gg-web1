@@ -46,6 +46,9 @@ export async function updateSiteSettingsAction(data: any) {
   });
 
   revalidatePath('/', 'layout');
+  revalidatePath('/');
+  revalidatePath('/contact');
+  revalidatePath('/admin/settings');
   return { success: true };
 }
 
@@ -77,6 +80,8 @@ export async function submitContactInquiryAction(data: {
     },
   });
 
+  revalidatePath('/admin/inquiries');
+  revalidatePath('/admin/dashboard');
   return { success: true, id: inquiry.id };
 }
 
